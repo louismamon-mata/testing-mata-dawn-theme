@@ -1,0 +1,13 @@
+{% if max_width != blank %}
+  {%- capture max_width_style -%}
+    style="max-width: {{- max_width -}}px;"
+  {%- endcapture -%}
+{% endif %}
+{% if text != blank %}
+  <{{ tag }} class="section-heading {{ style }}"
+    {{- max_width_style -}}>
+    <div class="heading__inner">
+      {{- text -}}
+    </div>
+  </{{ tag }}>
+{% endif %}

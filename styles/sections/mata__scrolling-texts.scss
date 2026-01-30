@@ -1,0 +1,27 @@
+@import './styles/utils/util';
+@import './styles/utils/variables';
+@import './styles/tools/mixin';
+.mata__scrolling-texts {
+  .scrolling-texts {
+    &:not(.flickity-enabled) {
+      display: flex;
+      justify-content: flex-start;
+      align-items: stretch;
+    }
+
+    &__entry {
+      min-width: 100%;
+      flex-shrink: 0;
+      white-space: nowrap;
+      margin: 0 rem-calc( 30px );
+
+      h2.h2 {
+        line-height: rem-calc( 37px );
+
+        @include breakpoint( large up ) {
+          line-height: rem-calc( 38px );
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+<style>
+  {%- comment -%}Custom Font Name Settings{%- endcomment -%}
+  {%- for i in (1..4) -%}
+    {%- assign font_files_var = "custom_font_files_" | append: i -%}
+    {%- assign font_name_var = "custom_font_name_" | append: i -%}
+    {%- assign font_weights_var = "custom_font_weights_" | append: i -%}
+    {%- assign font_files = settings[font_files_var] | newline_to_br | strip_newlines | split: '<br />' -%}
+    {%- assign font_weights = settings[font_weights_var] | newline_to_br | strip_newlines | split: '<br />' -%}
+
+    {%- for font_file in font_files -%}
+      @font-face {
+        font-family: '{{- settings[font_name_var] -}}';
+        src: url('{{- font_file -}}') format('woff2');
+        font-style: normal;
+        font-display: swap;
+        {%- if font_weights[forloop.index0] contains ":" -%}
+          font-weight: {{- font_weights[forloop.index0] | split: ":" | first -}};
+          font-style: {{- font_weights[forloop.index0] | split: ":" | last -}};
+        {%- else -%}
+          font-weight: {{- font_weights[forloop.index0] -}};
+        {%- endif -%}
+      }
+    {%- endfor -%}
+  {%- endfor -%}
+  :root{
+
+    --body-background-color: {{ settings.body_background_color }};
+    --overlay-color: {{ settings.overlay_color }};
+
+    /* Accent Colors */
+    --color-black: {{ settings.color_black }};
+    --color-white: {{ settings.color_white }};
+    {%- for i in (1..6) -%}
+      {%- assign accent_color_var = "accent_color_" | append: i -%}
+      --accent-color-{{- i -}}: {{ settings[accent_color_var] }};
+    {%- endfor -%}
+
+    /* Assign Custom fonts to vars for optional dev use*/
+    {% if settings.custom_font_name_1 %}
+      --custom-font-name-1: {{ settings.custom_font_name_1 }};
+    {% endif %}
+    {% if settings.custom_font_name_2 %}
+      --custom-font-name-2: {{ settings.custom_font_name_2 }};
+    {% endif %}
+    {% if settings.custom_font_name_3 %}
+      --custom-font-name-3: {{ settings.custom_font_name_3 }};
+    {% endif %}
+    {% if settings.custom_font_name_4 %}
+      --custom-font-name-4: {{ settings.custom_font_name_4 }};
+    {% endif %}
+
+    {%- comment -%}Custom Font Name Settings{%- endcomment -%}
+    {%- for i in (1..6) -%}
+      {%- assign font_family_var = "h" | append: i | append: "_font_family" -%}
+      {%- assign is_uppercase = "h" | append: i | append: "_uppercase" -%}
+
+      {%- assign font_size_mobile_var = "h" | append: i | append: "_font_size_mobile" -%}
+      {%- assign line_height_mobile_var = "h" | append: i | append: "_line_height_mobile" -%}
+      {%- assign letter_spacing_mobile_var = "h" | append: i | append: "_letter_spacing_mobile" -%}
+      {%- assign font_weight_mobile_var = "h" | append: i | append: "_font_weight_mobile" -%}
+
+      {%- assign font_size_desktop_var = "h" | append: i | append: "_font_size_desktop" -%}
+      {%- assign line_height_desktop_var = "h" | append: i | append: "_line_height_desktop" -%}
+      {%- assign letter_spacing_desktop_var = "h" | append: i | append: "_letter_spacing_desktop" -%}
+      {%- assign font_weight_desktop_var = "h" | append: i | append: "_font_weight_desktop" -%}
+
+      --h{{- i -}}-font-family: {{ settings[font_family_var] | default: 'Helvetica' }};
+      {% if settings[is_uppercase] %}
+        --h{{- i -}}-text-transform: uppercase;
+      {% endif %}
+
+      --h{{- i -}}-font-size-mobile: {{ settings[font_size_mobile_var] }}px;
+      --h{{- i -}}-line-height-mobile: {{ settings[line_height_mobile_var] }}px;
+      --h{{- i -}}-letter-spacing-mobile: {{ settings[letter_spacing_mobile_var] }}px;
+      --h{{- i -}}-font-weight-mobile: {{ settings[font_weight_mobile_var] }};
+
+      --h{{- i -}}-font-size-desktop: {{ settings[font_size_desktop_var] }}px;
+      --h{{- i -}}-line-height-desktop: {{ settings[line_height_desktop_var] }}px;
+      --h{{- i -}}-letter-spacing-desktop: {{ settings[letter_spacing_desktop_var] }}px;
+      --h{{- i -}}-font-weight-desktop: {{ settings[font_weight_desktop_var] }};
+    {%- endfor -%}
+
+    {%- comment -%}Paragraph Settings{%- endcomment -%}
+    --paragraph-font-family: {{ settings.paragraph_font_family }};
+    --paragraph-font-weight: {{ settings.paragraph_font_weight }};
+
+    --paragraph-xsmall-font-size-mobile: {{ settings.paragraph_xsmall_font_size_mobile }}px;
+    --paragraph-small-font-size-mobile: {{ settings.paragraph_small_font_size_mobile }}px;
+    --paragraph-regular-font-size-mobile: {{ settings.paragraph_regular_font_size_mobile }}px;
+    --paragraph-large-font-size-mobile: {{ settings.paragraph_large_font_size_mobile }}px;
+    --paragraph-xlarge-font-size-mobile: {{ settings.paragraph_xlarge_font_size_mobile }}px;
+
+    --paragraph-xsmall-font-size-desktop: {{ settings.paragraph_xsmall_font_size_desktop }}px;
+    --paragraph-small-font-size-desktop: {{ settings.paragraph_small_font_size_desktop }}px;
+    --paragraph-regular-font-size-desktop: {{ settings.paragraph_regular_font_size_desktop }}px;
+    --paragraph-large-font-size-desktop: {{ settings.paragraph_large_font_size_desktop }}px;
+    --paragraph-xlarge-font-size-desktop: {{ settings.paragraph_xlarge_font_size_desktop }}px;
+
+    {%- comment -%}Header Typography Settings{%- endcomment -%}
+    --header-font-family: {{ settings.header_font_family | default: 'Helvetica' }};
+    {% if settings.header_uppercase %}
+      --header-text-transform: uppercase;
+    {% endif %}
+
+    --header-font-size-mobile: {{ settings.header_font_size_mobile }}px;
+    --header-line-height-mobile: {{ settings.header_line_height_mobile }}px;
+    --header-letter-spacing-mobile: {{ settings.header_letter_spacing_mobile }}px;
+    --header-font-weight-mobile: {{ settings.header_font_weight_mobile }};
+
+    --header-font-size-desktop: {{ settings.header_font_size_desktop }}px;
+    --header-line-height-desktop: {{ settings.header_line_height_desktop }}px;
+    --header-letter-spacing-desktop: {{ settings.header_letter_spacing_desktop }}px;
+    --header-font-weight-desktop: {{ settings.header_font_weight_desktop }};
+
+    {%- comment -%}Footer Typography Settings{%- endcomment -%}
+    --footer-font-family: {{ settings.footer_font_family | default: 'Helvetica' }};
+    {% if settings.footer_uppercase %}
+      --footer-text-transform: uppercase;
+    {% endif %}
+
+    --footer-font-size-mobile: {{ settings.footer_font_size_mobile }}px;
+    --footer-line-height-mobile: {{ settings.footer_line_height_mobile }}px;
+    --footer-letter-spacing-mobile: {{ settings.footer_letter_spacing_mobile }}px;
+    --footer-font-weight-mobile: {{ settings.footer_font_weight_mobile }};
+
+    --footer-font-size-desktop: {{ settings.footer_font_size_desktop }}px;
+    --footer-line-height-desktop: {{ settings.footer_line_height_desktop }}px;
+    --footer-letter-spacing-desktop: {{ settings.footer_letter_spacing_desktop }}px;
+    --footer-font-weight-desktop: {{ settings.footer_font_weight_desktop }};
+
+    {%- comment -%}Gutter Sizes Settings{%- endcomment -%}
+    --gutter-small: {{ settings.gutter_size_small }};
+    --gutter-medium: {{ settings.gutter_size_medium }};
+    --gutter-large: {{ settings.gutter_size_large }};
+
+    {%- comment -%}Button Settings{%- endcomment -%}
+    {%- assign button_sizes = "small,medium,large" | split: "," -%}
+    {%- for size in button_sizes -%}
+      {%- assign x_padding_mobile_var = size | append: "_button_x_padding_mobile" -%}
+      {%- assign y_padding_mobile_var = size | append: "_button_y_padding_mobile" -%}
+      {%- assign x_padding_desktop_var = size | append: "_button_x_padding_desktop" -%}
+      {%- assign y_padding_desktop_var = size | append: "_button_y_padding_desktop" -%}
+      {%- assign font_size_mobile_var = size | append: "_button_font_size_mobile" -%}
+      {%- assign font_size_desktop_var = size | append: "_button_font_size_desktop" -%}
+
+      --{{- size -}}-button-x-padding-mobile: {{- settings[x_padding_mobile_var] -}}px;
+      --{{- size -}}-button-y-padding-mobile: {{- settings[y_padding_mobile_var] -}}px;
+      --{{- size -}}-button-x-padding-desktop: {{- settings[x_padding_desktop_var] -}}px;
+      --{{- size -}}-button-y-padding-desktop: {{- settings[y_padding_desktop_var] -}}px;
+      --{{- size -}}-button-font-size-mobile: {{- settings[font_size_mobile_var] -}}px;
+      --{{- size -}}-button-font-size-desktop: {{- settings[font_size_desktop_var] -}}px;
+    {%- endfor -%}
+
+    {%- assign button_types = "primary,secondary,tertiary" | split: "," -%}
+    {%- for type in button_types -%}
+      {%- assign button_font_family_var = type | append: "_button_font_family"-%}
+      {%- assign button_border_width_var = type | append: "_button_border_width" -%}
+      {%- assign button_border_radius_var = type | append: "_button_border_radius" -%}
+
+      --{{- type -}}-button-font-family: {{- settings[button_font_family_var] -}};
+      --{{- type -}}-button-border-width: {{- settings[button_border_width_var] -}};
+      --{{- type -}}-button-border-radius: {{- settings[button_border_radius_var] -}}px;
+    {%- endfor -%}
+  }
+</style>

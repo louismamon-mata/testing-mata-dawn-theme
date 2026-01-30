@@ -1,0 +1,96 @@
+@import './styles/utils/util';
+@import './styles/utils/variables';
+@import './styles/tools/mixin';
+.mata__image-text {
+  .grid-container {
+    padding: 0;
+  }
+  .section-blocks {
+    display: flex;
+    justify-content: stretch;
+    flex-direction: column;
+    margin: 0;
+    padding-top: var(--top-spacing-mobile);
+    padding-bottom: var(--bottom-spacing-mobile);
+
+    @include breakpoint( large up ) {
+      aspect-ratio: 1/1;
+      padding-top: var(--top-spacing-desktop);
+      padding-bottom: var(--bottom-spacing-desktop);
+    }
+    .section-heading {
+      &:not(:last-child) {
+        margin-bottom: rem-calc( 30px );
+      }
+    }
+
+    &__inner {
+      flex-grow: 1;
+      @include breakpoint( large up ) {
+        overflow: auto;
+      }
+      &:not(:last-child) {
+        margin-bottom: rem-calc( 30px );
+
+        @include breakpoint( large up ) {
+          margin-bottom: rem-calc( 30px );
+        }
+      }
+    }
+  }
+  .image-text {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1/1;
+
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &__contact {
+      margin-top: auto;
+
+      .h6 {
+        margin: 0;
+        &:not(:last-child) {
+          margin-bottom: rem-calc( 8px );
+        }
+      }
+
+      a {
+        margin: 0;
+        display: block;
+        @include regular;
+
+        @include breakpoint( large up ) {
+          @include large;
+        }
+
+        &:not(:last-child) {
+          margin-bottom: rem-calc( 28px );
+
+          @include breakpoint( large up ) {
+            margin-bottom: rem-calc( 32px );
+          }
+        }
+      }
+
+      ul {
+        margin: 0;
+        li {
+          margin-right: rem-calc( 14px );
+          a {
+            width: rem-calc( 24px );
+            height: rem-calc( 24px );
+            margin-bottom: rem-calc( 3.5px );
+          }
+        }
+      }
+    }
+  }
+}

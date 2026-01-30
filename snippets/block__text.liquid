@@ -1,0 +1,10 @@
+{% if max_width != blank %}
+  {%- capture max_width_style -%}
+    style="max-width: {{- max_width -}}px;"
+  {%- endcapture -%}
+{% endif %}
+
+<div class="section-text {{ style }}"
+  {{- max_width_style -}}>
+  {{ text }}
+</div>

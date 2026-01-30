@@ -1,0 +1,107 @@
+
+{%- capture search_icon -%}{%- render 'icon__search' -%}{%- endcapture -%}
+<div class="header__search-wrapper {% if mobile %}is-mobile{% endif %}">
+  <button data-close data-open="header-search-reveal" aria-haspopup="true" role="button" aria-label="Search button">
+    <span class="visually-hidden">Search</span>
+    <div class="header__search-img">
+      {%- render 'icon__search' -%}
+    </div>
+  </button>
+</div>
+
+<div class="reveal header__search-reveal" id="header-search-reveal" data-reveal>
+  <button class="close-button" data-close>
+    {% render 'icon__close' %}
+  </button>
+  <predictive-search class="search">
+  <h3 class="header__search-reveal-header">
+    What can we help you find?
+  </h3>
+
+  <div class="search__input">
+    <input id='search-input' type="text" placeholder="Search" data-type="product">
+    {{ search_icon }}
+  </div>
+  <div class="search__content">
+    {% if searches.links.size > 0 %}
+      <div class="search__initial">
+        <h4>
+          {{ searches_heading }}
+        </h4>
+
+        <ul>
+          {% for link in searches.links %}
+            <li>
+              <a href="/search?q={{ link.title | url_encode }}&type=product&options[unavailable_products]=hide&options[prefix]=last">{{ link.title }}</a>
+            </li>  
+          {%- endfor -%}
+        </ul>
+      </div>
+    {% endif %}
+
+    
+    <div class="search-results" id="search-results" style="display: none;"></div>
+    
+    <div class="header__search-tabs-wrapper">
+      {% assign products_count = collections['store'].products | size %}
+      {% assign stories_count = stories_menu.links | size %}
+      <ul class="tabs header__search-tabs" data-tabs id="header-search-tabs">
+        <li class="tabs-title is-active">
+          <a href="#panel1" aria-selected="true" data-type="product">
+            Products {% if products_count %}- {{ products_count }}{% endif %}
+          </a>
+        </li>
+        <li class="tabs-title">
+          <a href="#panel2" data-type="article">
+            Stories {% if stories_count != blank %}- {{ stories_count }}{% endif %}
+          </a>
+        </li>
+      </ul>
+      <div class="tabs-content header__search-tabs-content" data-tabs-content="header-search-tabs">
+        <div class="tabs-panel is-active" id="panel1">
+
+          <ul class="header__search-grid-results">
+            {% for product in collections['store'].products %}
+              <li>
+                <div class="search-result-card">
+                  <a href="{{ product.url }}" class="link-overlay"
+                    alt="links to {{ product.url }}"
+                    aria-label="links to {{ product.url }}"></a>
+                  {% assign image = metafields.pdp_product_card_image.value | default: product.featured_image %}
+                  <div class="search-result-card-image">
+                    {% render 'component__lazyload-image',
+                      image: image,
+                      width: 600,
+                      alt: image.alt %}
+                  </div>
+                  <div class="search-result-card-details">
+                    <p class="search-result-card-title">{{ product.title }}</p>
+                    <p class="search-result-card-price">{{ product.price | money }}</p>
+                  </div>
+                </div>
+              </li>
+            {%- endfor -%}
+            </ul>
+
+            <div class="text-center">
+              <button class="button primary header__search-products-load-more">Show more</button>
+            </div>
+
+          
+        </div>
+        <div class="tabs-panel" id="panel2">
+          {% if stories_menu != blank %}
+          <ul class="header__search-list-results">
+            {%- for link in stories_menu.links -%}
+              <li><a href="{{link.url}}">{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+  </predictive-search>
+</div>
+

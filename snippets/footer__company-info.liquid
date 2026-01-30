@@ -1,0 +1,22 @@
+<div class="footer__company-info"
+  style="
+    --width-mobile: {{ block.settings.width_mobile }}%;
+    --width-desktop: {{ block.settings.width_desktop }}%;
+  ">
+  <div class="footer__logo">
+    {% render 'component__lazyload-image',
+      image: block.settings.logo,
+      width: 144,
+      alt: shop.name %}
+  </div>
+
+  {% if block.settings.desktop_text != blank %}
+    {% assign shop_name = shop.name %}
+    {% assign year_now = 'now' | date: '%Y' %}
+    <p class="footer__desktop-text show-for-large">
+      {{ block.settings.desktop_text 
+        | replace: "[shop_name]", shop_name
+        | replace: "[year_now]", year_now }}
+    </p>
+  {% endif %}
+</div>

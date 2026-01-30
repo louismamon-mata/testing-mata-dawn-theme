@@ -1,0 +1,29 @@
+{% assign padding_top_mobile = section.settings.padding_top_mobile | default: "0" | append: "px" %}
+{% assign padding_bottom_mobile = section.settings.padding_bottom_mobile | default: "0" | append: "px" %}
+{% assign padding_left_mobile = section.settings.padding_left_mobile | default: "0" | append: "px" %}
+{% assign padding_right_mobile = section.settings.padding_right_mobile | default: "0" | append: "px" %}
+
+{% assign padding_top_desktop = section.settings.padding_top_desktop | default: "0" | append: "px" %}
+{% assign padding_bottom_desktop = section.settings.padding_bottom_desktop | default: "0" | append: "px" %}
+{% assign padding_left_desktop = section.settings.padding_left_desktop | default: "0" | append: "px" %}
+{% assign padding_right_desktop = section.settings.padding_right_desktop | default: "0" | append: "px" %}
+
+{% assign components_spacing_mobile = section.settings.components_spacing_mobile | default: "0" | append: "px" %}
+{% assign components_spacing_desktop = section.settings.components_spacing_desktop | default: "0" | append: "px" %}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --padding-top-mobile: {{ padding_top_mobile }};
+    --padding-bottom-mobile: {{ padding_bottom_mobile }};
+    --padding-left-mobile: {{ padding_left_mobile }};
+    --padding-right-mobile: {{ padding_right_mobile }};
+
+    --padding-top-desktop: {{ padding_top_desktop }};
+    --padding-bottom-desktop: {{ padding_bottom_desktop }};
+    --padding-left-desktop: {{ padding_left_desktop }};
+    --padding-right-desktop: {{ padding_right_desktop }};
+
+    --components-spacing-mobile: {{ components_spacing_mobile }};
+    --components-spacing-desktop: {{ components_spacing_desktop }};
+  }
+</style>

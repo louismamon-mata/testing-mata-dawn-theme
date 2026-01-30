@@ -1,0 +1,100 @@
+{% if block.settings.products_to_be_added %}
+  {% assign upsell_products = "" %}
+  {% for product in block.settings.products_to_be_added %}
+    {% if product.available %}
+      {% assign upsell_products = upsell_products | append: product.id %}
+    {% endif %}
+    {% unless forloop.last %}
+      {% assign upsell_products = upsell_products | append: "," %}
+    {% endunless %}
+  {%- endfor -%}
+
+  {% assign products_to_watch = "" %}
+  {% for product in block.settings.products_to_watch %}
+    {% if product.available %}
+      {% assign products_to_watch = products_to_watch | append: product.id %}
+    {% endif %}
+    {% unless forloop.last %}
+      {% assign products_to_watch = products_to_watch | append: "," %}
+    {% endunless %}
+  {%- endfor -%}
+  {% comment %} <div class="product-upsell" rv-hide="'{{ upsell_products }}' | upsell_is_products_on_cart cart.items"> {% endcomment %}
+  <div class="product-upsell">
+    <ul class="product-upsell__inner accordion" data-accordion data-multi-expand="true" data-allow-all-closed="true">
+      {% for product in block.settings.products_to_be_added %}
+        {% if product.available %}
+          {% assign variant = product.selected_or_first_available_variant %}
+          <li class="accordion-item is-active" data-accordion-item  rv-unless="{{ product.id }} | is_on_cart cart.items">
+            <a href="#" class="accordion-title product-upsell__title">
+              {{ block.settings.title }}
+            </a>
+            <div class="accordion-content" data-tab-content>
+              <div class="product-upsell__product">
+                <div class="product-upsell__product-image"
+                  style="background-color: {{ product.metafields.mfr_fields.product_card_background_color | default: '#f0f0f0' }}">
+                  {% assign image = product.metafields.mfr_fields.product_card | default: product.media[0] %}
+                  {% render 'component__lazyload-image',
+                    image: image,
+                    width: 100 %}
+                </div>
+                <div class="product-upsell__details">
+                  <div class="product-upsell__product-title">
+                    {{ product.title }}
+                    {% comment %} - {{ product.selected_or_first_available_variant.title }} {% endcomment %}
+                    <p class="price">
+                      {{ variant.price | money }}
+                    </p>
+                  </div>
+                  <form action="/cart/add" data-productid="{{ product.id }}" method="post" data-cart-submit id="upsell-form-{{ forloop.index }}">
+                    {% render 'product-form__hidden-input', product: product %}
+                    <input type="hidden" name="id" data-productid="{{ product.id }}" value="{{ variant.id }}">
+                    <input type="hidden" name="quantity" value="1">
+                  </form>
+                  
+                  <button type="submit" form="upsell-form-{{ forloop.index }}">
+                    <span>Add</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </li>
+        {% endif %}
+      {%- endfor -%}
+    </ul>
+
+    <script>
+        onReady( () => {
+          const productsToWatch = [{{ products_to_watch }}];
+
+          rivets.formatters.upsell_is_products_on_cart = function( ids, items ) {
+            if( !items ) return;
+
+            const idsARR = ids.split( "," );
+            const upsellIds = idsARR.filter((str) => str !== '');
+            const cartProductIds = items.map( a => a.product_id );
+            const isOnCart = upsellIds.every(val => cartProductIds.includes(parseInt(val)));
+            let shouldHide = false;
+            if(!isOnCart) {
+              const isValueInArray = productsToWatch.some(value => cartProductIds.includes(value));
+              shouldHide = !isValueInArray;
+            }
+            else {
+              shouldHide = true;
+            }
+
+            return shouldHide;   
+          }
+
+          rivets.formatters.is_on_cart = function( id, items ) {
+            if( !items ) return;
+
+            let isOnCart = items.find( function(item){
+              return item.product_id == id;
+            } );
+
+            return isOnCart;   
+          }
+        } );
+    </script>
+  </div>
+{% endif %}

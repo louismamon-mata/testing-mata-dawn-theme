@@ -1,0 +1,83 @@
+<div class="product-top__media">
+  {% for media in product.media %}
+    {% if media.media_type == "image" %}
+      {% if forloop.first %}
+        {% assign loading = "" %}
+      {% else %}
+        {% assign loading = "lazy" %}
+      {% endif %}
+      <div class="product-top__item image">
+        <div class="product-top__item-inner">
+          {% assign alt = media.alt | default: product.title %}
+          {{ media 
+            | image_url: width: 1080
+            | image_tag: width: 1080,
+              widths: "300,360,420,480,600,720,900,1080",
+              alt: alt,
+              loading: loading }}
+        </div>
+      </div>
+    {% elsif media.media_type == "video" %}
+      <div class="product-top__item video">
+        <div class="product-top__item-inner">
+          {{ media 
+            | video_tag: image_size: '1080x',
+              autoplay: true,
+              loop: true,
+              muted: true,
+              controls: false }}
+        </div>
+      </div>
+    {% endif %}
+  {%- endfor -%}
+</div>
+<script>
+  onReady( () => {
+    const setCarousel = () => {
+      $( ".product-top__media" )
+        .flickity( {
+          wrapAround: true,
+          contain: true,
+          prevNextButtons: true,
+          pageDots: false,
+          autoPlay: 4000,
+          imagesLoaded: true
+        } )
+        .flickity( "resize" );
+    }
+    setCarousel();
+  } );
+  {% comment %} 
+  // Carousel On Mobile Script
+  onReady( () => {
+    window.onWidthResize = (func) => {
+      let windowWidth = $(window).width();
+      $( window ).on( "resize", () => {
+        if( $( window ).width() != windowWidth ) {
+          windowWidth = $( window ).width();
+          func();
+        }
+      } );
+    }
+    const setCarousel = () => {
+      if( $( window ).width() <= 1023 ) {
+        $( ".product-top__media" ).flickity( {
+          selectedAttraction: 0.1,
+          friction: 0.55,
+          wrapAround: true,
+          contain: true,
+          prevNextButtons: false,
+          pageDots: true,
+          autoPlay: 4000,
+        } );
+      }
+      else {
+        $( ".product-top__media" ).flickity( "destroy" );
+      }
+    }
+    setCarousel();
+    window.onWidthResize( () => {
+      setCarousel();
+    } );
+  } ); {% endcomment %}
+</script>

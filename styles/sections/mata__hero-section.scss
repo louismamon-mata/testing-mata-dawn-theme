@@ -1,0 +1,34 @@
+@import './styles/utils/util';
+@import './styles/utils/variables';
+@import './styles/tools/mixin';
+.mata__hero-section {
+  position: relative;
+}
+.type7__hero-section {
+  .shopify-section__background {
+    height: calc(100% - var(--first-section-top-spacing));
+    margin-top: var(--first-section-top-spacing);
+    img {
+      filter: brightness(60%);
+    }
+  }
+  .grid-container {
+    position: relative;
+    height: 525px;
+    @include breakpoint(large up) {
+      height: 787px;
+    }
+    .grid-x {
+      height: 100%;
+      align-items: center;
+    }
+  }
+  &-link-overlay {
+    position: absolute;
+    top:0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+  }
+}

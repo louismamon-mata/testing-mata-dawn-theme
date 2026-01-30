@@ -1,0 +1,137 @@
+@import './styles/utils/util';
+@import './styles/utils/variables';
+@import './styles/tools/mixin';
+.mata__article-hero {
+  .article-hero {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 rem-calc( 20px );
+    aspect-ratio: 1/1;
+
+    @include breakpoint( large up ) {
+      aspect-ratio: 16/9;
+    }
+
+    .title {
+      position: relative;
+      text-align: center;
+      letter-spacing: 0;
+      @include antialiased;
+
+      @include breakpoint( large up ) {
+        font-size: rem-calc( 72px );
+        line-height: rem-calc( 64px );
+      }
+    }
+
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &__youtube-embed-cta {
+      position: absolute;
+      bottom: rem-calc( 27.5px );
+      left: 50%;
+      width: rem-calc( 48px );
+      height: rem-calc( 48px );
+      @include transform( translateX( -50% ) );
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+    }
+  }
+
+  .article {
+    .article-hero {
+      aspect-ratio: 390/503.36;
+      @include breakpoint( large up ) {
+        aspect-ratio: 1425/682.81;
+      }
+
+      img {
+        @include opacity( 0.6 );
+      }
+
+      .title {
+        font-size: rem-calc( 30px );
+        line-height: rem-calc( 36px );
+        font-weight: 700;
+        letter-spacing: rem-calc( 10px );
+        margin-bottom: rem-calc( 16px );
+        margin-right: rem-calc( 8px );
+        @include antialiased;
+
+        @include breakpoint( large up ) {
+          font-size: rem-calc( 80px );
+          line-height: rem-calc( 64px );
+          margin-bottom: rem-calc( 24px );
+        }
+      }
+    }
+  }
+}
+
+.article-hero__youtube-embed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(black,0.2);
+    z-index: 1;
+  }
+
+  &-inner {
+    position: relative;
+    width: calc( 100% - #{ rem-calc( 30px ) } );
+    max-width: rem-calc( 800px );
+    background: #fff;
+    aspect-ratio: 800/450;
+    z-index: 2;
+    animation: zoom-in 400ms ease forwards 1;
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .close {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 1;
+      padding: 10px 10px 12px 12px;
+
+      img {
+        width: rem-calc( 24px );
+        height: rem-calc( 24px );
+        object-fit: contain;
+        display: block;
+      }
+    }
+  }
+}

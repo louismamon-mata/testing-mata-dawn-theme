@@ -1,0 +1,67 @@
+{%- if block.blocks.size > 0 -%}
+  <style>
+    #shopify-block-{{ block.id }} {
+      --margin-bottom-mobile: {{ block.settings.margin_bottom_mobile }}px;
+      --margin-bottom-desktop: {{ block.settings.margin_bottom_desktop }}px;
+      --button-spacing-mobile: {{ block.settings.button_spacing_mobile }}px;
+      --button-spacing-desktop: {{ block.settings.button_spacing_desktop }}px;
+    }
+  </style>
+  {% content_for "blocks" %}  
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Button Set",
+    "class": "button-set mata-block",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Button Spacing"
+      },
+      {
+        "type": "number",
+        "id": "button_spacing_mobile",
+        "label": "Button Spacing - Mobile",
+        "default": 15,
+        "info": "in pixels"
+      },
+      {
+        "type": "number",
+        "id": "button_spacing_desktop",
+        "label": "Button Spacing - Desktop",
+        "default": 30,
+        "info": "in pixels"
+      },
+      {
+        "type": "header",
+        "content": "Margin Bottom"
+      },
+      {
+        "type": "number",
+        "id": "margin_bottom_mobile",
+        "label": "Margin Bottom - Mobile",
+        "default": 15,
+        "info": "in pixels"
+      },
+      {
+        "type": "number",
+        "id": "margin_bottom_desktop",
+        "label": "Margin Bottom - Desktop",
+        "default": 30,
+        "info": "in pixels"
+      }
+    ],
+    "blocks": [
+      { "type": "_section-blocks__button" }
+    ],
+    "presets": [
+      {
+        "name": "Button Set",
+        "blocks": [
+          { "type": "_section-blocks__button" }
+        ]
+      }
+    ]
+  }
+{% endschema %}

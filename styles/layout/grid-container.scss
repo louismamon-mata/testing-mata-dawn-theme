@@ -1,0 +1,60 @@
+.grid-container {
+  max-width: rem-calc( 1400px );
+  padding-top: var(--top-spacing-mobile);
+  padding-bottom: var(--bottom-spacing-mobile);
+  @include breakpoint( large up ) {
+    padding-top: var(--top-spacing-desktop);
+    padding-bottom: var(--bottom-spacing-desktop);
+  }
+}
+
+.gutter {
+  &-none {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  &-small {
+    padding-left: $gutter-small !important;
+    padding-right: $gutter-small !important;
+  }
+  &-medium {
+    padding-left: $gutter-medium !important;
+    padding-right: $gutter-medium !important;
+  }
+  &-large {
+    padding-left: $gutter-large !important;
+    padding-right: $gutter-large !important;
+  }
+  &-none {
+    &--desktop {
+      @include breakpoint( large up ) {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+    }
+  }
+  &-small {
+    &--desktop {
+      @include breakpoint( large up ) {
+        padding-left: $gutter-small !important;
+        padding-right: $gutter-small !important;
+      }
+    }
+  }
+  &-medium {
+    &--desktop {
+      @include breakpoint( large up ) {
+        padding-left: $gutter-medium !important;
+        padding-right: $gutter-medium !important;
+      }
+    }
+  }
+  &-large {
+    &--desktop {
+      @include breakpoint( large up ) {
+        padding-left: $gutter-large !important;
+        padding-right: $gutter-large !important;
+      }
+    }
+  }
+}

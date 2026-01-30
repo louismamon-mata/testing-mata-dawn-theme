@@ -1,0 +1,111 @@
+@import './styles/utils/util';
+@import './styles/utils/variables';
+@import './styles/tools/mixin';
+.mata__featured-product {
+  .featured-product {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    @include breakpoint( large up ) {
+      flex-direction: row;
+      align-items: stretch;
+      justify-content: stretch;
+    }
+
+    &__media {
+      width: 100%;
+
+      @include breakpoint( large up ) {
+        flex-basis: 75%;
+      }
+
+      &:not(.flickity-enabled) {
+        display: flex;
+        justify-content: flex-start;
+        align-items: stretch;
+        overflow: hidden;
+      }
+
+      .flickity-page-dots {
+        bottom: rem-calc( 24px );
+
+        li {
+          margin: rem-calc( 2px ) rem-calc( 12px );
+          width: rem-calc( 8px );
+          height: rem-calc( 8px );
+        }
+      }
+    }
+
+    &__entry {
+      position: relative;
+      width: 90%;
+      flex-shrink: 0;
+      aspect-ratio: 266.69/333.36;
+
+      @include breakpoint( large up ) {
+        width: 25%;
+      }
+
+      img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    &__form {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: rem-calc( 250px );
+      width: 100%;
+
+      @include breakpoint( large up ) {
+        width: 25%;
+        height: 100%;
+      }
+
+      &-inner {
+        width: 100%;
+        padding: 0 rem-calc( 24px );
+
+        @include breakpoint( large up ) {
+          padding: 0 rem-calc( 40px );
+        }
+      }
+
+      .product-title {
+        font-family: $custom-font-name-2;
+        font-size: rem-calc( 30px );
+        line-height: rem-calc( 40px );
+        letter-spacing: rem-calc( 1px );
+        text-transform: uppercase;
+        font-weight: 700;
+        margin: 0 0 rem-calc( 12px );
+        @include antialiased;
+
+        @include breakpoint( large up ) {
+          margin-bottom: rem-calc( 16px );
+        }
+      }
+
+      .price {
+        margin: 0 0 rem-calc( 40px );
+        display: block;
+      }
+
+      .button {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+      }
+    }
+  }
+}

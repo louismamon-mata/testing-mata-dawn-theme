@@ -1,0 +1,68 @@
+<style>
+  {% if selector != blank %}
+    {% assign selector = selector | split: "," %}
+    {% for indv_selector in selector %}
+      #shopify-section-{{ id }}{{- indv_selector -}}{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  {% else %}
+    #shopify-section-{{ id }}
+  {% endif %}
+   {
+    --section-small-text: {{ color_scheme.small_text }};
+    --section-heading: {{ color_scheme.heading }};
+    --section-text: {{ color_scheme.text }};
+    {% if color_scheme.background_gradient != blank %}
+        --section-background: {{ color_scheme.background_gradient }};
+    {% else %}
+        --section-background: {{ color_scheme.background }};
+    {% endif %}
+    --section-icons: {{ color_scheme.icons }};
+    --section-links: {{ color_scheme.links }};
+    --section-links-hover: {{ color_scheme.links_hover }};
+
+    {% if color_scheme.primary_button_bg_gradient != blank %}
+        --section-primary-button-bg: {{ color_scheme.primary_button_bg_gradient }};
+    {% else %}
+        --section-primary-button-bg: {{ color_scheme.primary_button_bg }};
+    {% endif %}
+    --section-primary-button-text: {{ color_scheme.primary_button_text }};
+    --section-primary-button-border: {{ color_scheme.primary_button_border }};
+    {% if color_scheme.primary_button_bg_gradient_hover != blank %}
+        --section-primary-button-bg-hover: {{ color_scheme.primary_button_bg_gradient_hover }};
+    {% else %}
+        --section-primary-button-bg-hover: {{ color_scheme.primary_button_bg_hover }};
+    {% endif %}
+    --section-primary-button-text-hover: {{ color_scheme.primary_button_text_hover }};
+    --section-primary-button-border-hover: {{ color_scheme.primary_button_border_hover }};
+
+    {% if color_scheme.secondary_button_bg_gradient != blank %}
+        --section-secondary-button-bg: {{ color_scheme.secondary_button_bg_gradient }};
+    {% else %}
+        --section-secondary-button-bg: {{ color_scheme.secondary_button_bg }};
+    {% endif %}
+    --section-secondary-button-text: {{ color_scheme.secondary_button_text }};
+    --section-secondary-button-border: {{ color_scheme.secondary_button_border }};
+    {% if color_scheme.secondary_button_bg_gradient_hover != blank %}
+        --section-secondary-button-bg-hover: {{ color_scheme.secondary_button_bg_gradient_hover }};
+    {% else %}
+        --section-secondary-button-bg-hover: {{ color_scheme.secondary_button_bg_hover }};
+    {% endif %}
+    --section-secondary-button-text-hover: {{ color_scheme.secondary_button_text_hover }};
+    --section-secondary-button-border-hover: {{ color_scheme.secondary_button_border_hover }};
+
+    {% if color_scheme.tertiary_button_bg_gradient != blank %}
+        --section-tertiary-button-bg: {{ color_scheme.tertiary_button_bg_gradient }};
+    {% else %}
+        --section-tertiary-button-bg: {{ color_scheme.tertiary_button_bg }};
+    {% endif %}
+    --section-tertiary-button-text: {{ color_scheme.tertiary_button_text }};
+    --section-tertiary-button-border: {{ color_scheme.tertiary_button_border }};
+    {% if color_scheme.tertiary_button_bg_gradient_hover != blank %}
+        --section-tertiary-button-bg-hover: {{ color_scheme.tertiary_button_bg_gradient_hover }};
+    {% else %}
+        --section-tertiary-button-bg-hover: {{ color_scheme.tertiary_button_bg_hover }};
+    {% endif %}
+    --section-tertiary-button-text-hover: {{ color_scheme.tertiary_button_text_hover }};
+    --section-tertiary-button-border-hover: {{ color_scheme.tertiary_button_border_hover }};
+  }
+</style>

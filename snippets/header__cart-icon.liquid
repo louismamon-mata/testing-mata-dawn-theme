@@ -1,0 +1,16 @@
+<button class="header__cart cart" 
+  data-open="offCanvasCart" role="button" aria-label="Cart {{ cart.item_count }}">
+  <div class="header__cart-inner">
+    <div class="cart__icon">
+      {% render 'icon__cart-2' %}
+      <div class="cart__number" rv-show="cart.item_count | gt 0">
+        <span class="cart__count">
+          <span class="parenthesis">(</span>
+          <span data-cart-render="item_count">0</span>
+          <span class="parenthesis">)</span>
+        </span>
+      </div>
+      <span class="visually-hidden">Cart</span>
+    </div>
+  </div>
+</button>

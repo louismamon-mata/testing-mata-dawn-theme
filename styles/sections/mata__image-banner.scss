@@ -1,0 +1,50 @@
+@import './styles/utils/util';
+@import './styles/utils/variables';
+@import './styles/tools/mixin';
+.mata__image-banner {
+  .grid-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var( --height-mobile );
+
+    @include breakpoint( large up ) {
+      min-height: var( --height-desktop );
+    }
+  }
+
+  .grid-x {
+    position: relative;
+    padding: 0 5vw;
+    width: 100%;
+    max-width: rem-calc( 1400px );
+
+    @include breakpoint( large up ) {
+      padding: 0 16px;
+    }
+  }
+
+  .section-blocks {
+    .section-heading {
+      margin-bottom: rem-calc( 16px );
+
+      @include breakpoint( large up ) {
+        margin-bottom: rem-calc( 20px );
+      }
+    }
+  }
+
+  .image-banner__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}

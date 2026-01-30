@@ -1,0 +1,2 @@
+.mata__blog-grid .blog-grid{width:100%;display:grid;grid-template-columns:1fr;column-gap:1rem;row-gap:1.75rem}@media print,screen and (min-width:40em){.mata__blog-grid .blog-grid{grid-template-columns:1fr 1fr}}@media print,screen and (min-width:64em){.mata__blog-grid .blog-grid{row-gap:2rem;grid-template-columns:1fr 1fr 1fr}}
+/*# sourceMappingURL=mata__blog-grid.css.map */

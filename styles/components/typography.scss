@@ -1,0 +1,60 @@
+
+@for $i from 1 through 6 {
+  h#{$i}, .h#{$i} {
+    font-family: var(--h#{$i}-font-family);
+    font-size: var(--h#{$i}-font-size-mobile);
+    line-height: var(--h#{$i}-line-height-mobile);
+    font-weight: var(--h#{$i}-font-weight-mobile);
+    letter-spacing: var(--h#{$i}-letter-spacing-mobile);
+    text-transform: var(--h#{$i}-text-transform);
+    margin: 0;
+  
+    @include breakpoint( large up ) {
+      font-family: var(--h#{$i}-font-family);
+      font-size: var(--h#{$i}-font-size-desktop);
+      line-height: var(--h#{$i}-line-height-desktop);
+      font-weight: var(--h#{$i}-font-weight-desktop);
+      letter-spacing: var(--h#{$i}-letter-spacing-desktop);
+    }
+
+    &:not(:last-child) {
+      margin-bottom: 0.7em;
+    }
+  }
+}
+
+p, .p {
+  font-family: $paragraph-font-family;
+  line-height: 1.1em;
+  font-weight: $paragraph-font-weight;
+  margin: 0;
+
+  &:not(:last-child) {
+    margin-bottom: 0.7em;
+  }
+
+  .xsmall &,
+  .small &,
+  .regular &,
+  .large &,
+  .xlarge & {
+    font-size: inherit;
+    font-weight: inherit;
+  } 
+}
+
+.xsmall {
+  @include xsmall;
+}
+.small {
+  @include small;
+}
+.regular {
+  @include regular;
+}
+.large {
+  @include large;
+}
+.xlarge {
+  @include xlarge;
+}

@@ -1,0 +1,287 @@
+{% render 'section__color-scheme', id: section.id, color_scheme: section.settings.color_scheme.settings, selector: ".footer__inner" %}
+{% render 'footer__styles', section: section %}
+{% assign appear_on = section.settings.appear_on | newline_to_br | strip_newlines | split: '<br />' %}
+
+{% if appear_on == blank or appear_on contains template %}
+  {% render 'scripts__appear-on', group_name: "footer" %}
+  <div class="footer__grid">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when "company_info" -%}
+          {% render 'footer__company-info',
+            block: block %}
+
+        {%- when "menu" -%}
+          {% render 'footer__menu',
+            block: block %}
+        
+        {%- when "menu_secondary" -%}
+          {% render 'footer__menu--secondary',
+            block: block %}
+
+        {%- when "embed" -%}
+          {% render 'footer__embed',
+            block: block %}
+          
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+  {% if section.settings.logo != blank %}
+    <div class="footer__logo">
+      {% render 'component__lazyload-image',
+        image: section.settings.logo,
+        width: 2000 %}
+    </div>
+  {% endif %}
+{% else %}
+  <style>
+    #shopify-section-{{ section.id }} {
+      display: none;
+      visibility: hidden;
+    }
+  </style>
+{% endif %}
+{% schema %}
+  {
+    "name": "Footer",
+    "class": "footer__inner",
+    "enabled_on": {
+      "groups": ["footer"]
+    },
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "header",
+        "content": "Components Spacing Settings",
+        "info": "This will be the spacing between components"
+      },
+      {
+        "type": "number",
+        "id": "components_spacing_mobile",
+        "label": "Components Spacing - Mobile",
+        "default": 25
+      },
+      {
+        "type": "number",
+        "id": "components_spacing_desktop",
+        "label": "Components Spacing - Desktop",
+        "default": 25
+      },
+      {
+        "type": "header",
+        "content": "Padding Settings - Mobile"
+      },
+      {
+        "type": "number",
+        "id": "padding_top_mobile",
+        "label": "Padding Top",
+        "default": 25
+      },
+      {
+        "type": "number",
+        "id": "padding_bottom_mobile",
+        "label": "Padding Bottom",
+        "default": 25
+      },
+      {
+        "type": "number",
+        "id": "padding_left_mobile",
+        "label": "Padding Left",
+        "default": 20
+      },
+      {
+        "type": "number",
+        "id": "padding_right_mobile",
+        "label": "Padding Right",
+        "default": 20
+      },
+      {
+        "type": "header",
+        "content": "Padding Settings - Desktop"
+      },
+      {
+        "type": "number",
+        "id": "padding_top_desktop",
+        "label": "Padding Top",
+        "default": 64
+      },
+      {
+        "type": "number",
+        "id": "padding_bottom_desktop",
+        "label": "Padding Bottom",
+        "default": 48
+      },
+      {
+        "type": "number",
+        "id": "padding_left_desktop",
+        "label": "Padding Left",
+        "default": 50
+      },
+      {
+        "type": "number",
+        "id": "padding_right_desktop",
+        "label": "Padding Right",
+        "default": 50
+      },
+      {
+        "type": "header",
+        "content": "Color Settings"
+      },
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "default": "scheme_1",
+        "label": "Color Scheme"
+      },
+      {
+        "type": "header",
+        "content": "Visibility Settings"
+      },
+      {
+        "type": "textarea",
+        "id": "appear_on",
+        "label": "Appear Only On:",
+        "info": "Separated by newline. Insert template.suffix. Example: product or product.bundles"
+      }
+    
+    ],
+    "blocks": [
+      {
+        "type": "company_info",
+        "name": "Company Info",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "logo",
+            "label": "Logo"
+          },
+          {
+            "type": "text",
+            "id": "desktop_text",
+            "label": "Desktop Text",
+            "default": "[shop_name] [year_now]",
+            "info": "This will only appear on desktop"
+          },
+          {
+            "type": "header",
+            "content": "Width Settings"
+          },
+          {
+            "type": "number",
+            "id": "width_mobile",
+            "label": "Width - Mobile",
+            "default": 100,
+            "info": "In percent. Actual width will be width percentage minus components spacing (can be set on section settings)."
+          },
+          {
+            "type": "number",
+            "id": "width_desktop",
+            "label": "Width - Desktop",
+            "default": 50,
+            "info": "In percent. Actual width will be width percentage minus components spacing (can be set on section settings)."
+          }
+        ]
+      },
+      {
+        "type": "menu",
+        "name": "Menu",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "link_list",
+            "id": "menu",
+            "label": "Menu"
+          },
+          {
+            "type": "header",
+            "content": "Width Settings"
+          },
+          {
+            "type": "number",
+            "id": "width_mobile",
+            "label": "Width - Mobile",
+            "default": 100,
+            "info": "In percent. Actual width will be width percentage minus components spacing (can be set on section settings)."
+          },
+          {
+            "type": "number",
+            "id": "width_desktop",
+            "label": "Width - Desktop",
+            "default": 50,
+            "info": "In percent. Actual width will be width percentage minus components spacing (can be set on section settings)."
+          }
+        ]
+      },
+      {
+        "type": "menu_secondary",
+        "name": "Menu (secondary)",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "link_list",
+            "id": "menu",
+            "label": "Menu"
+          }
+        ]
+      },
+      {
+        "type": "embed",
+        "name": "Embed",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "Lorem ipsum dolor sit"
+          },
+          {
+            "type": "textarea",
+            "id": "embed_code",
+            "label": "Embed Code"
+          },
+          {
+            "type": "checkbox",
+            "id": "show_social_links",
+            "label": "Show Social Links",
+            "default": false
+          },
+          {
+            "type": "text",
+            "id": "mobile_text",
+            "label": "Mobile Text",
+            "default": "[shop_name] [year_now]",
+            "info": "This will only appear on mobile"
+          },
+          {
+            "type": "header",
+            "content": "Width Settings"
+          },
+          {
+            "type": "number",
+            "id": "width_mobile",
+            "label": "Width - Mobile",
+            "default": 100,
+            "info": "In percent. Actual width will be width percentage minus components spacing (can be set on section settings)."
+          },
+          {
+            "type": "number",
+            "id": "width_desktop",
+            "label": "Width - Desktop",
+            "default": 50,
+            "info": "In percent. Actual width will be width percentage minus components spacing (can be set on section settings)."
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Footer"
+      }
+    ]
+  }
+{% endschema %}

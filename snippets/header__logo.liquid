@@ -1,0 +1,13 @@
+<a href="/" class="header__logo {% if logo_sticky != blank %}with-sticky{% endif %}">
+  {% render 'component__lazyload-image',
+    image: logo,
+    width: 420 %}
+
+  {% if logo_sticky != blank %}
+    {% render 'component__lazyload-image',
+      image: logo_sticky,
+      width: 420,
+      class: "sticky-logo" %}
+  {% endif %}
+  <span class="visually-hidden">Homepage</span>
+</a>

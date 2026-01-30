@@ -1,0 +1,9 @@
+{% assign url = url | default: "#" %}
+{% if label != blank %}
+  <a href="{{- url-}}" 
+    class="button {{ type }} {{ size }}"
+    title="{{- label -}}"
+    aria-label="{{ label }}">
+    <span>{{- label -}}</span>
+  </a>
+{% endif %}

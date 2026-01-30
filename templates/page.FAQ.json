@@ -1,0 +1,151 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+      }
+    },
+    "mata_image_banner_c4Yf9k": {
+      "type": "mata__image-banner",
+      "blocks": {
+        "heading_NBWCEr": {
+          "type": "heading",
+          "settings": {
+            "text": "Frequently Asked Questions",
+            "style": "h3",
+            "tag": "h2"
+          }
+        },
+        "image_banner_W7WKTr": {
+          "type": "image_banner",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/image-banner.webp"
+          }
+        }
+      },
+      "block_order": [
+        "heading_NBWCEr",
+        "image_banner_W7WKTr"
+      ],
+      "settings": {
+        "height_mobile": "75vh",
+        "height_desktop": "600px",
+        "container_width": "full",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 0,
+        "bottom_spacing_mobile": 0,
+        "top_spacing_desktop": 0,
+        "bottom_spacing_desktop": 0,
+        "color_scheme": "",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "mata_text_section_diB6E4": {
+      "type": "mata__text-section",
+      "blocks": {
+        "heading_636grU": {
+          "type": "heading",
+          "settings": {
+            "text": "When will my order be processed?",
+            "style": "h4",
+            "tag": "h3"
+          }
+        },
+        "text_3MfVDn": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Orders placed before 8am CET will be processed same day; all other orders will be processed the following day.<\/p>",
+            "style": "large"
+          }
+        },
+        "heading_UfCf93": {
+          "type": "heading",
+          "settings": {
+            "text": "How long will it take to receive my order?",
+            "style": "h4",
+            "tag": "h3"
+          }
+        },
+        "text_3gYrYL": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Please reference the estimated ship time at checkout. Orders will ship from our Netherlands or US warehouse and generally arrive within 3-5 business days for US and EU orders and make take up to 10 business days for deliveries outside the US and EU. Orders are shipped in cardboard book packaging with branded tape.<\/p>",
+            "style": "large"
+          }
+        },
+        "heading_n8bnVB": {
+          "type": "heading",
+          "settings": {
+            "text": "Can I cancel or modify my order?",
+            "style": "h4",
+            "tag": "h3"
+          }
+        },
+        "text_PU4aNi": {
+          "type": "text",
+          "settings": {
+            "text": "<p>﻿If you'd like to make any changes to your order, please email us at hello@type7.com. We will do our best to assist you. Once an order has shipped we are unable to make changes.<\/p>",
+            "style": "large"
+          }
+        },
+        "heading_WJT4rR": {
+          "type": "heading",
+          "settings": {
+            "text": "Do you accept returns?",
+            "style": "h4",
+            "tag": "h3"
+          }
+        },
+        "text_JtHK8N": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We accept returns within 30 days from the day the order is placed. Returned items must be in the condition in which they were received. We do not offer refunds on duties and taxes.<\/p>",
+            "style": "large"
+          }
+        },
+        "text_ReWdUD": {
+          "type": "text",
+          "settings": {
+            "text": "<p>For information on how to initiate a return, please email us at hello@type7.com.<\/p>",
+            "style": "large"
+          }
+        }
+      },
+      "block_order": [
+        "heading_636grU",
+        "text_3MfVDn",
+        "heading_UfCf93",
+        "text_3gYrYL",
+        "heading_n8bnVB",
+        "text_PU4aNi",
+        "heading_WJT4rR",
+        "text_JtHK8N",
+        "text_ReWdUD"
+      ],
+      "settings": {
+        "container_width": "",
+        "gutter_size_mobile": "gutter-small",
+        "gutter_size_desktop": "gutter-medium--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 174.4,
+        "bottom_spacing_mobile": 120,
+        "top_spacing_desktop": 174.4,
+        "bottom_spacing_desktop": 120,
+        "color_scheme": "scheme-3",
+        "background_color": "#fff",
+        "section_id": "",
+        "section_class": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mata_image_banner_c4Yf9k",
+    "mata_text_section_diB6E4"
+  ]
+}

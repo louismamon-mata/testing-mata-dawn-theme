@@ -1,0 +1,7 @@
+{% if section.settings.appear_on != blank %}
+  <script>
+    onReady( () => {
+        $( ".shopify-section-group-{{- group_name -}}-group:not(#shopify-section-{{- section.id -}})").remove();
+    } );
+  </script>
+{% endif %}

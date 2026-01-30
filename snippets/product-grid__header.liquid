@@ -1,0 +1,114 @@
+{%- assign page_url = content_for_header 
+  | split:'"pageurl":"' 
+  | last 
+  | split:'"' 
+  | first 
+  | split: request.host 
+  | last 
+  | replace:'\/','/' 
+  | replace:'%20',' ' 
+  | replace:'\u0026','&' -%}
+
+{% assign current_url = page_url | split: "?" | first %}
+{% if section.settings.show_header %}
+  <div id="product-grid-header" class="product-grid__header">
+    <div class="product-grid__header-inner {{ header_layout }}">
+      {% if show_title != blank %}
+        <h2 class="h4">
+          {{ collection.metafields.mata_fields.nice_title | default: collection.title }}
+        </h2>
+      {% endif %}
+
+      {% if navs != blank %}
+        <div class="product-grid__sort-nav-wrapper">
+          {% if header_layout == "centered-navigation" %}
+            <button class="product-grid__sort-nav-cta hide-for-large" type="button" aria-label="Sort">
+              {{ collection.metafields.mata_fields.nice_title | default: collection.title }}
+              {% render 'icon__chevron-down' %}
+            </button>
+          {% endif %}
+          <ul class="product-grid__sort-nav" aria-hidden="false">
+            {% for nav in navs %}
+              <li>
+                <a href="{{ nav.settings.url }}"
+                  aria-label="{{ nav.settings.label }}"
+                  title="{{ nav.settings.label }}"
+                  class="{% if nav.settings.url == collection.url %}is-active{% endif %}">
+                  {{ nav.settings.label }}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {% endif %}
+
+      <div class="product-grid__sort-wrapper">
+        <button class="product-grid__sort-cta" type="button" aria-label="Sort">
+          Sort+
+          {% comment %} {% render 'icon__chevron-down' %} {% endcomment %}
+        </button>
+        <ul class="product-grid__sort-list" aria-hidden="true">
+          <button class="close">
+            {% render 'icon__close' %}
+          </button>
+          <li>
+            <a href="{% if page_url contains 'sort_by=best-selling' %}{{ current_url }}{% else %}{{ current_url }}?sort_by=best-selling{% endif %}"
+              aria-label="Best Sellers"
+              class="{% if page_url contains 'sort_by=best-selling' %}is-active{% endif %}">
+              Best Sellers
+            </a>
+          </li>
+          <li>
+            <a href="{% if page_url contains 'sort_by=price-ascending' %}{{ current_url }}{% else %}{{ current_url }}?sort_by=price-ascending{% endif %}"
+              aria-label="Best Sellers"
+              class="{% if page_url contains 'sort_by=price-ascending' %}is-active{% endif %}">
+              Price, Low to High
+            </a>
+          </li>
+          <li>
+            <a href="{% if page_url contains 'sort_by=price-descending' %}{{ current_url }}{% else %}{{ current_url }}?sort_by=price-descending{% endif %}"
+              aria-label="Best Sellers"
+              class="{% if page_url contains 'sort_by=price-descending' %}is-active{% endif %}">
+              Price, High to Low
+            </a>
+          </li>
+          <li>
+            <a href="{% if page_url contains 'sort_by=created-descending' %}{{ current_url }}{% else %}{{ current_url }}?sort_by=created-descending{% endif %}"
+              aria-label="Newest To Oldest"
+              class="{% if page_url contains 'sort_by=created-descending' %}is-active{% endif %}">
+              Newest To Oldest
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script>
+    onReady( () => {
+      const header = $( "#product-grid-header" );
+      const toggle = header.find( ".product-grid__sort-cta,.product-grid__sort-nav-cta" );
+      const list = header.find( ".product-grid__sort-list,.product-grid__sort-nav" );
+      const closeDropdowns = () => {
+        if($( window ).width() <= 1023) {
+          list.attr( "aria-hidden", "true" );
+        }
+      }
+      toggle.on( "click", (e) => {
+        const siblingList = $( e.currentTarget ).find( "+ .product-grid__sort-list, + .product-grid__sort-nav" );
+        siblingList.attr('aria-hidden', function(i, attr) {
+          return attr == 'true' ? 'false' : 'true'
+        });
+      } );
+
+      list.find( ".close" ).on( "click", (e) => {
+        const siblingList = $( e.currentTarget ).closest( ".product-grid__sort-list, .product-grid__sort-nav" );
+        siblingList.attr('aria-hidden', "true");
+      } );
+
+      $( window ).on( "resize", () => {
+        closeDropdowns();
+      } );
+      closeDropdowns();
+    } );
+  </script>
+{% endif %}

@@ -1,0 +1,236 @@
+{% comment %} {% render 'renderer__color-scheme', name: "announcement-bar", color_scheme: section.settings.announcement_bar_color_scheme, selector: ".announcement-bar" %} {% endcomment %}
+{% render 'section__color-scheme', id: section.id, color_scheme: section.settings.announcement_bar_color_scheme.settings, selector: " .announcement-bar" %}
+<style>
+  #header .announcement-bar-marquee__container--infinite {
+    {% if settings.announcement_bar_marquee_speed %}
+      animation-duration:{{ settings.announcement_bar_marquee_duration }}s;
+    {% endif %}
+  }
+  {% if section.settings.announcement_bar_marquee_speed_mobile %}
+    @media screen and (max-width: 640px) {
+      #header .announcement-bar-marquee__container--infinite {
+        animation-duration:{{ settings.announcement_bar_marquee_duration_mobile }}s;
+      }
+    }
+  {% endif %}
+</style>
+{% assign announcements = section.blocks | where: "type", "announcement" %}
+{% assign announcements_size = announcements | size %}
+{% if announcements_size > 1 %}
+  {% assign marquee_class = "announcement-bar-marquee" %}
+{% endif %}
+{% if settings.announcement_bar_enable_infinite %}
+  {% assign marquee_infinite_class = "announcement-bar-marquee__container--infinite" %}
+{% endif %}
+
+{% assign show_announcement = true %}
+{% if settings.announcement_bar_home_page_only %}
+  {% unless template == "index" %}
+    {% assign show_announcement = false %}
+  {% endunless %}
+{% endif %}
+
+{% capture inline_style %}
+  --marquee-animation-name: {{ settings.announcement_bar_marquee_direction }};
+  --marquee-animation-duration: {{ settings.announcement_bar_marquee_duration }}s;
+{% endcapture %}
+
+{% if show_announcement %}
+  {% if settings.announcement_enable_marquee != blank %}
+    <div class="announcement-bar {{ marquee_class }} marquee-scroller__wrapper"
+      style="{{ inline_style }}">
+      <div class="announcement-bar-marquee__container {{ marquee_infinite_class }} marquee-scroller__group">
+        {% for i in (1..4) %}
+          {% for announcement in announcements %}
+            {% assign announcement_bar_text = announcement.settings.announcement_bar_text | escape %}
+        
+        {% if announcement_bar_text != blank %}
+          {% assign country = localization.market.handle %}
+          {% if country == "australia" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over $300" %}
+          {% elsif country == "brazil" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over R$3,000" %}
+          {% elsif country == "china" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over ¥1,500" %}
+          {% elsif country == "dhl-zone-3-5" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over €185" %}
+          {% elsif country == "dhl-zone-6" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over €185" %}
+          {% elsif country == "dhl-zone-8" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over €220" %}
+          {% elsif country == "eu" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over €100" %}
+          {% elsif country == "hong-kong" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over HK$1,300" %}
+          {% elsif country == "india" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over ₹17,250" %}
+          {% elsif country == "indonesia" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over Rp 3,200,000" %}
+          {% elsif country == "israel" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over ₪750" %}
+          {% elsif country == "japan" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over ¥25,000" %}
+          {% elsif country == "malaysia" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over RM 730" %}
+          {% elsif country == "mexico" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over $5,000" %}
+          {% elsif country == "new-zealand" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over $350" %}
+          {% elsif country == "philippines" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over <span>&#8369;</span>10,000" %}
+          {% elsif country == "qatar" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over QAR 1,000" %}
+          {% elsif country == "singapore" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over $220" %}
+          {% elsif country == "south-africa" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over R 4,000" %}
+          {% elsif country == "south-korea" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over ₩210,000" %}
+          {% elsif country == "switzerland" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over CHF 175" %}
+          {% elsif country == "taiwan" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over $9,000" %}
+          {% elsif country == "uae-kuwait" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over AED 1,000" %}
+          {% elsif country == "uk" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over €185" %}
+          {% elsif country == "canada" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over $300" %}
+          {% endif %}
+        {% endif %}
+            {% if announcement_bar_text != blank %}
+              <div class="announcement-bar-marquee__entry marquee-scroller__item">
+                {%- if announcement.settings.announcement_bar_link != blank -%}
+                  <a href="{{ announcement.settings.announcement_bar_link }}">
+                    {{ announcement_bar_text }}
+                  </a>
+                {%- else -%}
+                  <span>{{ announcement_bar_text }}</span>
+                {%- endif -%}
+              </div>
+            {% endif %}
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {% else %}
+    <div class="announcement-bar non-marquee">
+      {% for announcement in announcements %}
+        {% assign announcement_bar_text = announcement.settings.announcement_bar_text | escape %}
+        
+        {% if announcement_bar_text != blank %}
+          {% assign country = localization.market.handle %}
+          {% if country == "australia" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over $300" %}
+          {% elsif country == "brazil" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over R$3,000" %}
+          {% elsif country == "china" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over ¥1,500" %}
+          {% elsif country == "dhl-zone-3-5" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over €185" %}
+          {% elsif country == "dhl-zone-6" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over €185" %}
+          {% elsif country == "dhl-zone-8" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over €220" %}
+          {% elsif country == "eu" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over €100" %}
+          {% elsif country == "hong-kong" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over HK$1,300" %}
+          {% elsif country == "india" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over ₹17,250" %}
+          {% elsif country == "indonesia" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over Rp 3,200,000" %}
+          {% elsif country == "israel" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over ₪750" %}
+          {% elsif country == "japan" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over ¥25,000" %}
+          {% elsif country == "malaysia" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over RM 730" %}
+          {% elsif country == "mexico" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over $5,000" %}
+          {% elsif country == "new-zealand" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over $350" %}
+          {% elsif country == "philippines" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over ₱10,000" %}
+          {% elsif country == "qatar" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over QAR 1,000" %}
+          {% elsif country == "singapore" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over $220" %}
+          {% elsif country == "south-africa" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over R 4,000" %}
+          {% elsif country == "south-korea" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over ₩210,000" %}
+          {% elsif country == "switzerland" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over CHF 175" %}
+          {% elsif country == "taiwan" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over $9,000" %}
+          {% elsif country == "uae-kuwait" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over AED 1,000" %}
+          {% elsif country == "uk" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over €185" %}
+          {% elsif country == "canada" %}
+            {% assign announcement_bar_text = "Free shipping on all orders over $300" %}
+          {% endif %}
+        {% endif %}
+
+        {% if announcement_bar_text != blank %}
+          <div class="announcement-bar-marquee__entry marquee-scroller__item">
+            {%- if announcement.settings.announcement_bar_link != blank -%}
+              <a href="{{ announcement.settings.announcement_bar_link }}">
+                {{ announcement_bar_text }}
+              </a>
+            {%- else -%}
+              <span>{{ announcement_bar_text }}</span>
+            {%- endif -%}
+          </div>
+        {% endif %}
+      {%- endfor -%}
+    </div>
+  {% endif %}
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Announcement Bar",
+    "enabled_on": {
+      "groups": ["header"]
+    },
+    "settings": [
+      {
+        "type": "header",
+        "content": "Color Schemes Settings"
+      },
+      {
+        "type": "color_scheme",
+        "id": "announcement_bar_color_scheme",
+        "default": "scheme_1",
+        "label": "Announcement Bar Color Scheme"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "announcement",
+        "name": "Announcement",
+        "settings": [
+          {
+            "type": "text",
+            "id": "announcement_bar_text",
+            "label": "Announcement text",
+            "default": "Announce something here"
+          },
+          {
+            "type": "url",
+            "id": "announcement_bar_link",
+            "label": "Announcement link",
+            "info": "Optional"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Announcement Bar"
+      }
+    ]
+  }
+{% endschema %}

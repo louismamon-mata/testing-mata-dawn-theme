@@ -1,0 +1,71 @@
+@import './styles/utils/util';
+@import './styles/utils/variables';
+@import './styles/tools/mixin';
+.mata__page {
+  .section-blocks {
+    margin: 0;
+
+    &:not(:last-child) {
+      margin-bottom: rem-calc( 22px );
+
+      @include breakpoint( large up ) {
+        margin-bottom: rem-calc( 40px );
+      }
+    }
+
+    .section-heading {
+      margin: 0;
+      text-transform: unset;
+      letter-spacing: rem-calc( 1px );
+      @include antialiased;
+    }
+  }
+
+  .custom-section-content {
+    .p,
+    ol,
+    ul {
+      @include regular;
+      line-height: rem-calc( 24px );
+      font-weight: 400;
+      letter-spacing: 0;
+      display: block;
+      margin: 0;
+      @include antialiased;
+
+      @include breakpoint( large up ) {
+        @include large;
+        line-height: rem-calc( 28px );
+      }
+
+      &:not(:last-child) {
+        margin-bottom: rem-calc( 20px );
+
+        @include breakpoint( large up ) {
+          margin-bottom: rem-calc( 24px );
+        }
+      }
+    }
+
+    ol, ul {
+      padding-inline-start: rem-calc( 40px );
+    }
+
+    a {
+      position: relative;
+      border-bottom: solid rem-calc( 1px ) currentColor;
+    }
+
+    h3 {
+      display: block;
+      font-size: 1.17em;
+      line-height: normal;
+      margin-block-start: 1em;
+      margin-block-end: 1em;
+      margin-inline-start: 0px;
+      margin-inline-end: 0px;
+      font-weight: bold;
+      unicode-bidi: isolate;
+    }
+  }
+}

@@ -1,0 +1,230 @@
+{%- assign position = section.settings.position -%}
+{%- capture section_style -%}
+  style="
+    --offcanvas-background-color: {{- section.settings.background_color -}};
+    display: none;
+  "
+{%- endcapture -%}
+{% assign overlay_opacity = section.settings.overlay_opacity | divided_by: 100.0 %}
+<style>
+  #offCanvasMobileMenu + .js-off-canvas-overlay {
+    background: {{- section.settings.overlay_color | color_modify: 'alpha', overlay_opacity -}};
+  }
+</style>
+<div class="off-canvas off-canvas__mobile-menu {{ position }}" 
+  id="offCanvasMobileMenu" 
+  data-off-canvas
+  {{ section_style }}>
+  <div class="off-canvas__inner">
+    <div class="off-canvas__header">
+      <div class="off-canvas__header-left">
+        <!-- Close button -->
+        <button class="close-button" aria-label="Close menu" type="button" data-close>
+          <span class="close-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="off-canvas__header-center"></div>
+      <div class="off-canvas__header-right">
+        {% if section.settings.show_cart %}
+          <a href="#"
+            data-open="offCanvasCart"
+            aria-label="Cart" 
+            title="Cart">
+            {%- capture cart_icon -%}
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M21.5697 8.5125C21.4272 8.3459 21.2189 8.24999 20.9997 8.25H16.4997V5.25C16.4997 4.00736 15.4923 3 14.2497 3H9.74971C8.50707 3 7.49971 4.00736 7.49971 5.25V8.25H2.99971C2.77968 8.24751 2.56965 8.34177 2.42526 8.50782C2.28087 8.67387 2.21669 8.89495 2.24971 9.1125L3.65971 18.225C3.77186 18.9646 4.41174 19.5085 5.15971 19.5H18.8547C19.6027 19.5085 20.2426 18.9646 20.3547 18.225L21.7497 9.1125C21.7801 8.89582 21.7144 8.67667 21.5697 8.5125ZM8.99971 5.25C8.99971 4.83579 9.3355 4.5 9.74971 4.5H14.2497C14.6639 4.5 14.9997 4.83579 14.9997 5.25V8.25H8.99971V5.25ZM18.8547 18H5.14471L3.87721 9.75H20.1222L18.8547 18Z" fill="#1D1D1D"/>
+              </svg>
+            {%- endcapture -%}
+            {% render 'component__svg-encoder',
+              svg_code: cart_icon,
+              alt: "Cart Icon" %}
+            <span class="visually-hidden">Cart</span>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="off-canvas__body">
+      <nav>
+        <ul class="mobile-menu">
+          {% for link in section.settings.menu.links %}
+            <li>
+              <a href="{{ link.url }}"
+                aria-label="{{ link.title }}"
+                title="{{ link.title }}">
+                {{ link.title }}
+              </a>
+              {% if link.links != blank %}
+                <ul class="first-level-sub-menu">
+                  {% for link in link.links %}
+                    <li>
+                      <a href="{{ link.url }}"
+                        aria-label="{{ link.title }}"
+                        title="{{ link.title }}">
+                        {{ link.title }}
+                      </a>
+                      {% if link.links != blank %}
+                        <ul class="second-level-sub-menu">
+                          {% for link in link.links %}
+                            <li>
+                              <a href="{{ link.url }}"
+                                aria-label="{{ link.title }}"
+                                title="{{ link.title }}">
+                                {{ link.title }}
+                              </a>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      {% endif %}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {% endif %}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+      <nav>
+        <ul class="mobile-menu mobile-menu--secondary">
+          {% for link in section.settings.menu_secondary.links %}
+            <li>
+              <a href="{{ link.url }}"
+                aria-label="{{ link.title }}"
+                title="{{ link.title }}">
+                {{ link.title }}
+              </a>
+              {% if link.links != blank %}
+                <ul class="first-level-sub-menu">
+                  {% for link in link.links %}
+                    <li>
+                      <a href="{{ link.url }}"
+                        aria-label="{{ link.title }}"
+                        title="{{ link.title }}">
+                        {{ link.title }}
+                      </a>
+                      {% if link.links != blank %}
+                        <ul class="second-level-sub-menu">
+                          {% for link in link.links %}
+                            <li>
+                              <a href="{{ link.url }}"
+                                aria-label="{{ link.title }}"
+                                title="{{ link.title }}">
+                                {{ link.title }}
+                              </a>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      {% endif %}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {% endif %}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    </div>
+    <div class="spacer" style="flex-grow: 1;"></div>
+    <div class="off-canvas__footer">
+      <a href="/" aria-label="home" title="home">
+        {% render 'component__lazyload-image',
+          image: section.settings.logo,
+          width: section.settings.logo_width %}
+          <span class="visually-hidden">Home</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Mobile Menu",
+    "limit": 1,
+    "enabled_on": {
+      "groups": ["custom.offcanvas"]
+    },
+    "settings": [
+      {
+        "type": "header",
+        "content": "Mobile Menu Settings"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "number",
+        "id": "logo_width",
+        "label": "Logo Width",
+        "default": 240,
+        "info": "in pixels"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cart",
+        "label": "Show Cart Icon?",
+        "default": false
+      },
+      {
+        "type": "link_list",
+        "id": "menu",
+        "label": "Menu"
+      },
+      {
+        "type": "link_list",
+        "id": "menu_secondary",
+        "label": "Menu (secondary)"
+      },
+      {
+        "type": "header",
+        "content": "Offcanvas Settings"
+      },
+      {
+        "type": "select",
+        "id": "position",
+        "label": "Position",
+        "options": [
+          {
+            "value": "position-left",
+            "label": "Left"
+          },
+          {
+            "value": "position-right",
+            "label": "Right"
+          }
+        ],
+        "default": "position-left"
+      },
+      {
+        "type": "header",
+        "content": "Color Settings"
+      },
+      {
+        "type": "color",
+        "id": "overlay_color",
+        "label": "Overlay Color",
+        "default": "#000"
+      },
+      {
+        "type": "number",
+        "id": "overlay_opacity",
+        "label": "Overlay Opacity",
+        "default": 20,
+        "info": "In percent"
+      },
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color",
+        "default": "#fff"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Mobile Menu",
+        "blocks": [
+        ]
+      }
+    ]
+  }
+{% endschema %}

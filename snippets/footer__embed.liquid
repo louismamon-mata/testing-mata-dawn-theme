@@ -1,0 +1,30 @@
+{% assign components_spacing_mobile = section.settings.components_spacing_mobile | default: "0" | append: "px" %}
+{% assign components_spacing_desktop = section.settings.components_spacing_desktop | default: "0" | append: "px" %}
+
+<div class="footer__embed"
+  style="
+    --width-mobile: calc( {{ block.settings.width_mobile }}% - {{ components_spacing_mobile }} );
+    --width-desktop: calc( {{ block.settings.width_desktop }}% - {{ components_spacing_desktop }} );
+  ">
+  {% if block.settings.title != blank %}
+    <p class="footer__embed-title">
+      {{ block.settings.title }}
+    </p>
+  {% endif %}
+
+  {% if block.settings.show_social_links %}
+    <div class="footer__social-links">
+      {% render 'component__social-links' %}
+    </div>
+  {% endif %}
+
+  {% comment %} {% if block.settings.mobile_text != blank %}
+    {% assign shop_name = shop.name %}
+    {% assign year_now = 'now' | date: '%Y' %}
+    <p class="footer__mobile-text hide-for-large">
+      {{ block.settings.mobile_text 
+        | replace: "[shop_name]", shop_name
+        | replace: "[year_now]", year_now }}
+    </p>
+  {% endif %} {% endcomment %}
+</div>

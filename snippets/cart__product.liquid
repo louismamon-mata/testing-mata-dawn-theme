@@ -1,0 +1,56 @@
+<script>
+  onReady( () => {
+
+    rivets.formatters.default = function( first, second ) {
+      {%- capture svg_code -%}{{- 'image' | placeholder_svg_tag -}}{%- endcapture -%}
+      const third = `{% render 'component__svg-encoder', svg_code: svg_code, alt: "placeholder image", href_only: true %}`;
+      
+      return first ?? second ?? third;
+    }
+  }, true );
+</script>
+<div class="offcanvas-cart__product cart-product" 
+  rv-each-item="cart.items" 
+  rv-hide="item.properties._bundle_hash">
+  <div class="cart-product__inner">
+      <!-- Cart Product Left -->
+      <div class="cart-product__left">
+          <div class="cart-product__image" 
+              data-label="{{ "customer.order.product" | t }}" rv-bg="item.properties._bg_color">
+              <img rv-src="item.properties._image | default item.image" rv-alt="item.title" alt="dummy alt">
+          </div>
+      </div>
+
+      <!-- Cart Product Center -->
+      <div class="cart-product__center">
+          <a class="cart-product__name" rv-href="item.url" rv-text="item.product_title"></a>
+          <p class="cart-product__type" rv-text="item.product_type"></p>
+          <span class="cart-product__category" rv-show="item.variant_title">
+            <strong rv-show="item.properties._category">{ item.properties._category }:</strong> { item.variant_title }
+          </span>
+          <span class="spacer"></span>
+          <span rv-if="item.total_discount">
+          <span rv-data-total-discount="item.total_discount" class="cart-product__price cart-product__price--original" rv-text="item.original_line_price | money"></span>
+          </span>
+          <span rv-data-line-price="item.line_price" class="cart-product__price" rv-text="item.line_price | new_money"></span>
+
+      </div>
+
+      <div class="cart-product__right">
+          <button class="cart-product__remove" rv-data-cart-remove-id="item.key" title="Remove">
+            <span class="close-icon"></span>
+          </button>
+          <div class="cart-product__quantity quantity">
+              <div class="quantity-picker__counter" data-label="{{ "cart.label.quantity" | t }}">
+              <button class="quantity-picker__minus" href="#" rv-data-cart-update="index | plus 1"
+                  rv-data-cart-quantity="item.quantity | minus 1" title="Minus">
+              </button>
+              <span class="quantity-picker__number item-quantity" rv-text="item.quantity"></span>
+                  <button class="quantity-picker__plus" href="#" rv-data-cart-update="index | plus 1"
+                      rv-data-cart-quantity="item.quantity | plus 1" title="Plus">
+                  </button>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>

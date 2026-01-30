@@ -1,0 +1,263 @@
+{% render 'style-tags__section', asset_file_name: "mata__custom-section.css" %}
+{% assign section_id = section.settings.section_id | default: section.id %}
+{% render 'section__color-scheme', id: section_id, color_scheme: section.settings.color_scheme.settings %}
+{% render 'section__background', id: section_id, color: section.settings.background_color, image: section.settings.background_image %}
+
+{% assign container_width = section.settings.container_width %}
+{% assign text_alignment = section.settings.text_alignment %}
+{% assign gutter_size_mobile = section.settings.gutter_size_mobile %}
+{% assign gutter_size_desktop = section.settings.gutter_size_desktop %}
+{% assign section_class = section.settings.section_class %}
+
+{%- capture spacing_styles -%}
+--top-spacing-mobile: {{ section.settings.top_spacing_mobile }}px;
+--bottom-spacing-mobile: {{ section.settings.bottom_spacing_mobile }}px;
+--top-spacing-desktop: {{ section.settings.top_spacing_desktop }}px;
+--bottom-spacing-desktop: {{ section.settings.bottom_spacing_desktop }}px;
+{%- endcapture -%}
+
+{% comment %}
+  Custom Content
+{% endcomment %}
+{%- capture custom_content -%}
+
+{%- endcapture -%}
+
+<style>
+  #shopify-section-{{ section.id }} .section-blocks {
+    {%- if text_alignment == "text-left" -%}
+      --section-block-text-align: left;
+      --section-button-justify: flex-start;
+    {%- elsif text_alignment == "text-center" -%}
+      --section-block-text-align: center;
+      --section-button-justify: center;
+    {%- elsif text_alignment == "text-right" -%}
+      --section-block-text-align: right;
+      --section-button-justify: flex-end;
+    {%- endif -%}
+  }
+</style>
+
+<div 
+  id="{{- section_id -}}"
+  class="shopify-section__inner background {{ section_class }}">
+
+  <div class="grid-container {{ container_width }} {{ gutter_size_mobile }} {{ gutter_size_desktop }}"
+    style="
+      {{- spacing_styles -}}
+    ">
+    <div class="grid-x">
+
+      {%- if section.blocks.size > 0 -%}
+        {% content_for 'blocks' %}
+      {%- endif -%}
+
+      <div class="cell small-12 custom-section-content">
+        {{ custom_content }}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  onReady( () => {
+    //insert code here
+  } );
+</script>
+
+{% schema %}
+  {
+    "name": "Custom Section",
+    "tag": "section",
+    "class": "mata__custom-section",
+    "disabled_on": {
+      "groups": ["header","footer","custom.offcanvas"]
+    },
+    "settings": [
+      {
+        "type": "header",
+        "content": "Layout Settings"
+      },
+      {
+        "type": "select",
+        "id": "container_width",
+        "label": "Container Width",
+        "options": [
+          {
+            "value": "",
+            "label": "Contain"
+          },
+          {
+            "value": "full",
+            "label": "Full"
+          }
+        ],
+        "default": ""
+      },
+      {
+        "type": "select",
+        "id": "gutter_size_mobile",
+        "label": "Gutter Size - Mobile",
+        "options": [
+          {
+            "value": "gutter-none",
+            "label": "None"
+          },
+          {
+            "value": "gutter-small",
+            "label": "Small"
+          },
+          {
+            "value": "gutter-medium",
+            "label": "Medium"
+          },
+          {
+            "value": "gutter-large",
+            "label": "Large"
+          }
+        ],
+        "default": "gutter-none",
+        "info": "Gutter size values can be adjusted via Theme Settings > Gutter Sizes"
+      },
+      {
+        "type": "select",
+        "id": "gutter_size_desktop",
+        "label": "Gutter Size - Desktop",
+        "options": [
+          {
+            "value": "gutter-none--desktop",
+            "label": "None"
+          },
+          {
+            "value": "gutter-small--desktop",
+            "label": "Small"
+          },
+          {
+            "value": "gutter-medium--desktop",
+            "label": "Medium"
+          },
+          {
+            "value": "gutter-large--desktop",
+            "label": "Large"
+          }
+        ],
+        "default": "gutter-none--desktop",
+        "info": "Gutter size values can be adjusted via Theme Settings > Gutter Sizes"
+      },
+      {
+        "type": "select",
+        "id": "text_alignment",
+        "label": "Text Alignment",
+        "options": [
+          {
+            "value": "text-left",
+            "label": "Left"
+          },
+          {
+            "value": "text-center",
+            "label": "Center"
+          },
+          {
+            "value": "text-right",
+            "label": "Right"
+          }
+        ],
+        "default": "text-left"
+      },
+      {
+        "type": "header",
+        "content": "Spacing Settings"
+      },
+      {
+        "type": "number",
+        "id": "top_spacing_mobile",
+        "label": "Top Spacing - Mobile",
+        "default": 25,
+        "info": "in pixels"
+      },
+      {
+        "type": "number",
+        "id": "bottom_spacing_mobile",
+        "label": "Bottom Spacing - Mobile",
+        "default": 25,
+        "info": "in pixels"
+      },
+      {
+        "type": "number",
+        "id": "top_spacing_desktop",
+        "label": "Top Spacing - Desktop",
+        "default": 50,
+        "info": "in pixels"
+      },
+      {
+        "type": "number",
+        "id": "bottom_spacing_desktop",
+        "label": "Bottom Spacing - Desktop",
+        "default": 50,
+        "info": "in pixels"
+      },
+      {
+        "type": "header",
+        "content": "Color Settings"
+      },
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "default": "scheme_1",
+        "label": "Color Scheme"
+      },
+      {
+        "type": "header",
+        "content": "Background Settings"
+      },
+      {
+        "type": "image_picker",
+        "id": "background_image",
+        "label": "Background Image"
+      },
+      {
+        "type": "color_background",
+        "id": "background_color",
+        "label": "Background",
+        "info": "This will override the background value on Color Scheme settings."
+      },
+      {
+        "type": "header",
+        "content": "Section Settings"
+      },
+      {
+        "type": "text",
+        "id": "section_id",
+        "label": "Section ID"
+      },
+      {
+        "type": "text",
+        "id": "section_class",
+        "label": "Section Class"
+      }
+    ],
+    "blocks": [
+      { "type": "_section-blocks" }
+    ],
+    "presets": [
+      {
+        "name": "Custom Section",
+        "blocks": [
+          { 
+            "type": "_section-blocks",
+            "blocks": [
+              { "type": "_section-blocks__heading" },
+              { "type": "_section-blocks__text" },
+              { 
+                "type": "_section-blocks__button-set",
+                "blocks": [
+                  { "type": "_section-blocks__button" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

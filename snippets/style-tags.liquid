@@ -1,0 +1,42 @@
+{% render 'settings' %}
+
+{{ 'foundation.min.css' | asset_url | stylesheet_tag }}
+{{ 'header.css' | asset_url | stylesheet_tag }}
+
+
+
+
+{%- comment -%}Lazy Loaded Styles - Separated by comma{%- endcomment -%}
+{% assign lazyLoadedFiles = "theme.css,footer.css" %}
+{% assign lazyLoadedFiles = lazyLoadedFiles | split: "," %}
+<!-- if browser doesn't support JavaScript then use normal link tags to load CSS -->
+<noscript>
+  {%- for file in lazyLoadedFiles -%}
+    {{ file | asset_url | stylesheet_tag }}
+  {%- endfor -%}
+</noscript>
+
+<!-- load theme.css -->
+<script>
+  (function() {
+    // Array of CSS files to load
+    var stylesheets = [
+      {%- for file in lazyLoadedFiles -%}
+        "{{ file | asset_url }}",
+      {%- endfor -%}
+    ];
+  
+    // Function to load a stylesheet
+    function loadStylesheet(url) {
+      var link = document.createElement('link');
+      link.href = url;
+      link.rel = 'stylesheet';
+      link.type = 'text/css';
+      document.head.appendChild(link);
+      console.log(`Stylesheet added: ${url}`);
+    }
+  
+    // Iterate over the array and load each stylesheet
+    stylesheets.forEach(loadStylesheet);
+  })();
+</script>

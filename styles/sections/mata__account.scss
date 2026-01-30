@@ -1,0 +1,167 @@
+@import './styles/utils/util';
+@import './styles/utils/variables';
+@import './styles/tools/mixin';
+
+@mixin input-styles {
+  @include regular;
+  background: transparent;
+  text-align: left;
+  padding: rem-calc( 12px );
+  letter-spacing: normal;
+  font-weight: normal;
+  border: solid rem-calc( 1px ) #e5e5e6;
+  box-sizing: border-box;
+  display: block;
+  line-height: normal;
+  min-height: rem-calc( 49.5px );
+  box-shadow: unset;
+  margin: 0;
+  @include border-radius( 0 );
+
+  @include breakpoint( large up ) {
+    @include large;
+    min-height: rem-calc( 52.5px );
+  }
+}
+
+.mata__login-form {
+  .grid-container:not(.full) {
+    max-width: rem-calc( 1400px );
+  }
+  .customer {
+    padding: 0 !important;
+    width: 100%;
+    text-align: inherit !important;
+    max-width: unset !important;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+    &__heading {
+      margin: 0 0 rem-calc( 64px );
+      text-transform: unset;
+      line-height: rem-calc( 37px );
+      letter-spacing: rem-calc( 1px );
+      @include antialiased;
+
+      @include breakpoint( large up ) {
+        width: 35%;
+      }
+
+      + div {
+        @include breakpoint( large up ) {
+          width: 35%;
+        }
+      }
+    }
+
+    form {
+      margin: 0;
+    }
+
+    label {
+      @include xsmall;
+      line-height: rem-calc( 22px );
+      letter-spacing: normal;
+      font-weight: normal;
+      color: #56565c;
+      margin-bottom: rem-calc( 4px );
+
+      @include breakpoint( large up ) {
+        @include small;
+      }
+    }
+
+    input:not([type="submit"]) {
+      @include input-styles;
+    }
+
+    .field {
+      &:not(:first-of-type) {
+        margin-top: rem-calc( 24px );
+
+        @include breakpoint( large up ) {
+          margin-top: rem-calc( 36px );
+        }
+      }
+    }
+
+    a[href='#recover'] {
+      @include regular;
+      line-height: normal;
+      letter-spacing: 0;
+      border-bottom: solid rem-calc( 1px ) black;
+      color: #a3a3a9;
+      -webkit-font-smoothing: auto;
+      -moz-osx-font-smoothing: auto;
+      margin-top: rem-calc( 12px );
+    }
+
+    .submit-button {
+      width: 100%;
+      color: $white;
+      margin: rem-calc( 40px ) 0 rem-calc( 8px );
+      min-height: rem-calc( 52px );
+    }
+
+    .register-wrapper {
+      @include regular;
+      line-height: rem-calc( 22px );
+      letter-spacing: 0;
+      margin-top: rem-calc( 32px );
+      color: #bdbdc1;
+      margin-bottom: rem-calc( 16px );
+      @include antialiased;
+
+      @include breakpoint( large up ) {
+        @include large;
+        line-height: rem-calc( 26px );
+        margin-bottom: rem-calc( 20px );
+      }
+
+      a {
+        @include regular;
+        line-height: rem-calc( 22px );
+        font-weight: 400;
+        display: inline-block;
+        border-bottom: solid rem-calc( 1px ) black;
+        -webkit-font-smoothing: auto;
+        -moz-osx-font-smoothing: auto;
+        margin: 0 0 0 rem-calc( 4px );
+      }
+    }
+
+    .recover-password {
+      margin-top: rem-calc( -20px );
+
+      @include breakpoint( large up ) {
+        margin-top: rem-calc( 30px );
+        width: 32%;
+      }
+
+      + div {
+        margin-top: rem-calc( -20px );
+
+        @include breakpoint( large up ) {
+          margin-top: rem-calc( 46px );
+          width: 32%;
+        }
+
+        .submit-button {
+          margin-top: rem-calc( 30px );
+        }
+      }
+    }
+
+    .form__message {
+      display: flex;
+      justify-content: inherit;
+      align-items: center;
+      gap: .5rem;
+
+      svg {
+        width: rem-calc( 30px );
+      }
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{%- assign max_width = block.settings.max_width -%}
+{%- assign text = block.settings.text -%}
+{%- assign tag = block.settings.tag -%}
+{%- assign style = block.settings.style -%}
+
+{%- if max_width != blank -%}
+  {%- capture max_width_style -%}
+    style="max-width: {{- max_width -}}px;"
+  {%- endcapture -%}
+{%- endif -%}
+{%- if text != blank -%}
+  <style>
+    #shopify-block-{{ block.id }} {
+      --margin-bottom-mobile: {{ block.settings.margin_bottom_mobile }}px;
+      --margin-bottom-desktop: {{ block.settings.margin_bottom_desktop }}px;
+    }
+  </style>
+  <{{ tag }} class="section-heading {{ style }}"
+    {{- max_width_style -}}>
+    <div class="heading__inner">
+      {{- text -}}
+    </div>
+  </{{ tag }}>
+{%- endif -%}
+
+{%- schema -%}
+  {
+    "name": "Heading",
+    "class": "section-heading__wrapper mata-block",
+    "settings": [
+      {
+        "type": "inline_richtext",
+        "id": "text",
+        "default": "Heading",
+        "label": "Text"
+      },
+      {
+        "type": "select",
+        "id": "style",
+        "label": "Style",
+        "options": [
+          {
+            "value": "h1",
+            "label": "H1"
+          },
+          {
+            "value": "h2",
+            "label": "H2"
+          },
+          {
+            "value": "h3",
+            "label": "H3"
+          },
+          {
+            "value": "h4",
+            "label": "H4"
+          },
+          {
+            "value": "h5",
+            "label": "H5"
+          },
+          {
+            "value": "h6",
+            "label": "H6"
+          }
+        ],
+        "default": "h1"
+      },
+      {
+        "type": "select",
+        "id": "tag",
+        "label": "Tag",
+        "options": [
+          {
+            "value": "h2",
+            "label": "H2"
+          },
+          {
+            "value": "h3",
+            "label": "H3"
+          },
+          {
+            "value": "h4",
+            "label": "H4"
+          },
+          {
+            "value": "h5",
+            "label": "H5"
+          },
+          {
+            "value": "h6",
+            "label": "H6"
+          }
+        ],
+        "default": "h2",
+        "info": "This will be the HTML Tag to use for this heading. Default: <h2></h2>"
+      },
+      {
+        "type": "number",
+        "id": "max_width",
+        "label": "Max Width",
+        "info": "in pixels"
+      },
+      {
+        "type": "header",
+        "content": "Margin Bottom"
+      },
+      {
+        "type": "number",
+        "id": "margin_bottom_mobile",
+        "label": "Margin Bottom - Mobile",
+        "default": 30,
+        "info": "in pixels"
+      },
+      {
+        "type": "number",
+        "id": "margin_bottom_desktop",
+        "label": "Margin Bottom - Desktop",
+        "default": 60,
+        "info": "in pixels"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Heading"
+      }
+    ]
+  }
+{%- endschema -%}

@@ -1,0 +1,343 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "container_width": "",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 25,
+        "bottom_spacing_mobile": 25,
+        "top_spacing_desktop": 50,
+        "bottom_spacing_desktop": 50,
+        "color_scheme": "",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "mata_two_column_articles_ekYf9x": {
+      "type": "mata__two-column-articles",
+      "blocks": {
+        "article_LKdzdT": {
+          "type": "article",
+          "settings": {
+            "assigned_article": "stories\/the-canon-event",
+            "image": "",
+            "title": "{{ block.settings.assigned_article.title }}",
+            "subtitle": "",
+            "description": "<p><\/p>",
+            "show_read_more_cta": false,
+            "order_mobile": "text-bottom",
+            "order_desktop": "text-left"
+          }
+        },
+        "article_DaRMgn": {
+          "type": "article",
+          "settings": {
+            "assigned_article": "stories\/melbourne-modern",
+            "image": "",
+            "title": "{{ block.settings.assigned_article.title }}",
+            "subtitle": "",
+            "description": "<p><\/p>",
+            "show_read_more_cta": false,
+            "order_mobile": "text-bottom",
+            "order_desktop": "text-left"
+          }
+        }
+      },
+      "block_order": [
+        "article_LKdzdT",
+        "article_DaRMgn"
+      ],
+      "settings": {
+        "container_width": "full",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 0,
+        "bottom_spacing_mobile": 0,
+        "top_spacing_desktop": 0,
+        "bottom_spacing_desktop": 0,
+        "color_scheme": "",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "mata_scrolling_texts_QmEAFD": {
+      "type": "mata__scrolling-texts",
+      "blocks": {
+        "scrolling_text_YP48Rt": {
+          "type": "scrolling_text",
+          "settings": {
+            "text": "THE DAILY MAGAZINE FOR THOSE WHO ARE DRIVEN. POWERED BY PORSCHE."
+          }
+        }
+      },
+      "block_order": [
+        "scrolling_text_YP48Rt"
+      ],
+      "settings": {
+        "container_width": "full",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-center",
+        "top_spacing_mobile": 15,
+        "bottom_spacing_mobile": 15,
+        "top_spacing_desktop": 20,
+        "bottom_spacing_desktop": 18,
+        "color_scheme": "scheme-5",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "mata_two_column_articles_rqBgMi": {
+      "type": "mata__two-column-articles",
+      "blocks": {
+        "article_xACh4Q": {
+          "type": "article",
+          "settings": {
+            "assigned_article": "stories\/a-loft-of-ones-own",
+            "image": "",
+            "title": "{{ block.settings.assigned_article.title }}",
+            "subtitle": "",
+            "description": "<p><\/p>",
+            "show_read_more_cta": true,
+            "order_mobile": "text-bottom",
+            "order_desktop": "text-left"
+          }
+        }
+      },
+      "block_order": [
+        "article_xACh4Q"
+      ],
+      "settings": {
+        "container_width": "full",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 0,
+        "bottom_spacing_mobile": 0,
+        "top_spacing_desktop": 0,
+        "bottom_spacing_desktop": 0,
+        "color_scheme": "scheme-3",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "mata_two_column_articles_JK7VXx": {
+      "type": "mata__two-column-articles",
+      "blocks": {
+        "article_QC84bK": {
+          "type": "article",
+          "settings": {
+            "assigned_article": "stories\/seaplanes-in-seattle",
+            "image": "",
+            "title": "{{ block.settings.assigned_article.title }}",
+            "subtitle": "",
+            "description": "<p><\/p>",
+            "show_read_more_cta": false,
+            "order_mobile": "text-bottom",
+            "order_desktop": "text-left"
+          }
+        },
+        "article_kmDB8J": {
+          "type": "article",
+          "settings": {
+            "assigned_article": "stories\/the-treasure-hunter-of-kew",
+            "image": "",
+            "title": "{{ block.settings.assigned_article.title }}",
+            "subtitle": "",
+            "description": "<p><\/p>",
+            "show_read_more_cta": false,
+            "order_mobile": "text-bottom",
+            "order_desktop": "text-left"
+          }
+        }
+      },
+      "block_order": [
+        "article_QC84bK",
+        "article_kmDB8J"
+      ],
+      "settings": {
+        "container_width": "full",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 0,
+        "bottom_spacing_mobile": 0,
+        "top_spacing_desktop": 0,
+        "bottom_spacing_desktop": 0,
+        "color_scheme": "",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "mata_two_column_articles_t8GipT": {
+      "type": "mata__two-column-articles",
+      "blocks": {
+        "article_KpzDiF": {
+          "type": "article",
+          "settings": {
+            "assigned_article": "stories\/palate-cleanser",
+            "image": "",
+            "title": "{{ block.settings.assigned_article.title }}",
+            "subtitle": "",
+            "description": "<p><\/p>",
+            "show_read_more_cta": true,
+            "order_mobile": "text-bottom",
+            "order_desktop": "text-right"
+          }
+        }
+      },
+      "block_order": [
+        "article_KpzDiF"
+      ],
+      "settings": {
+        "container_width": "full",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 0,
+        "bottom_spacing_mobile": 0,
+        "top_spacing_desktop": 0,
+        "bottom_spacing_desktop": 0,
+        "color_scheme": "scheme-3",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "mata_article_hero_AHc4dG": {
+      "type": "mata__article-hero",
+      "blocks": {
+        "image_jjw8Yi": {
+          "type": "image",
+          "settings": {
+            "article": "stories\/the-designer-porsche",
+            "image": "{{ block.settings.article.image }}",
+            "title": "{{ block.settings.article.title }}"
+          }
+        }
+      },
+      "block_order": [
+        "image_jjw8Yi"
+      ],
+      "settings": {
+        "container_width": "full",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-center",
+        "top_spacing_mobile": 0,
+        "bottom_spacing_mobile": 0,
+        "top_spacing_desktop": 0,
+        "bottom_spacing_desktop": 0,
+        "color_scheme": "",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "mata_featured_product_9D87A8": {
+      "type": "mata__featured-product",
+      "settings": {
+        "product": "type-7-guide-to-tokyo",
+        "container_width": "full",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 0,
+        "bottom_spacing_mobile": 0,
+        "top_spacing_desktop": 0,
+        "bottom_spacing_desktop": 0,
+        "color_scheme": "scheme-3",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "mata_two_column_articles_FN3xNU": {
+      "type": "mata__two-column-articles",
+      "blocks": {
+        "article_kwjEgM": {
+          "type": "article",
+          "settings": {
+            "assigned_article": "stories\/filling-pieces",
+            "image": "",
+            "title": "{{ block.settings.assigned_article.title }}",
+            "subtitle": "",
+            "description": "<p><\/p>",
+            "show_read_more_cta": true,
+            "order_mobile": "text-bottom",
+            "order_desktop": "text-left"
+          }
+        }
+      },
+      "block_order": [
+        "article_kwjEgM"
+      ],
+      "settings": {
+        "container_width": "full",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 0,
+        "bottom_spacing_mobile": 0,
+        "top_spacing_desktop": 0,
+        "bottom_spacing_desktop": 0,
+        "color_scheme": "scheme-3",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "mata_article_hero_tmTBzC": {
+      "type": "mata__article-hero",
+      "blocks": {
+        "image_mfpeHc": {
+          "type": "image",
+          "settings": {
+            "article": "stories\/the-906-love-affair",
+            "image": "{{ block.settings.article.image }}",
+            "title": "{{ block.settings.article.title }}"
+          }
+        }
+      },
+      "block_order": [
+        "image_mfpeHc"
+      ],
+      "settings": {
+        "container_width": "full",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-center",
+        "top_spacing_mobile": 0,
+        "bottom_spacing_mobile": 0,
+        "top_spacing_desktop": 0,
+        "bottom_spacing_desktop": 0,
+        "color_scheme": "",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mata_two_column_articles_ekYf9x",
+    "mata_scrolling_texts_QmEAFD",
+    "mata_two_column_articles_rqBgMi",
+    "mata_two_column_articles_JK7VXx",
+    "mata_two_column_articles_t8GipT",
+    "mata_article_hero_AHc4dG",
+    "mata_featured_product_9D87A8",
+    "mata_two_column_articles_FN3xNU",
+    "mata_article_hero_tmTBzC"
+  ]
+}

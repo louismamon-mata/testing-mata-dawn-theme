@@ -1,0 +1,2014 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Dawn",
+    "theme_version": "15.0.1",
+    "theme_author": "Shopify",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "General",
+    "settings": [
+      {
+        "type": "color",
+        "id": "body_background_color",
+        "label": "Body Background Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "overlay_color",
+        "label": "Overlay Color",
+        "default": "#000000"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "t:settings_schema.logo.settings.favicon.label",
+        "info": "t:settings_schema.logo.settings.favicon.info"
+      },
+      {
+        "type": "number",
+        "id": "first_section_top_padding",
+        "label": "First Section Top Padding",
+        "default": 60
+      }
+    ]
+  },
+  {
+    "name": "Accent Color",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_black",
+        "label": "Black",
+        "default": "#000"
+      },
+      {
+        "type": "color",
+        "id": "color_white",
+        "label": "White",
+        "default": "#fff"
+      },
+      {
+        "type": "color",
+        "id": "accent_color_1",
+        "label": "Accent Color 1",
+        "default": "#fff"
+      },
+      {
+        "type": "color",
+        "id": "accent_color_2",
+        "label": "Accent Color 2",
+        "default": "#fff"
+      },
+      {
+        "type": "color",
+        "id": "accent_color_3",
+        "label": "Accent Color 3",
+        "default": "#fff"
+      },
+      {
+        "type": "color",
+        "id": "accent_color_4",
+        "label": "Accent Color 4",
+        "default": "#fff"
+      },
+      {
+        "type": "color",
+        "id": "accent_color_5",
+        "label": "Accent Color 5",
+        "default": "#fff"
+      },
+      {
+        "type": "color",
+        "id": "accent_color_6",
+        "label": "Accent Color 6",
+        "default": "#fff"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.colors.name",
+    "settings": [
+      {
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          {
+            "type": "header",
+            "content": "Typography"
+          },
+          {
+            "type": "color",
+            "id": "small_text",
+            "label": "Small Text Color",
+            "default": "#121212"
+          },
+          {
+            "type": "color",
+            "id": "heading",
+            "label": "Heading Color",
+            "default": "#121212"
+          },
+          {
+            "type": "color",
+            "id": "text",
+            "label": "Text Color",
+            "default": "#121212"
+          },
+          {
+            "type": "header",
+            "content": "Background"
+          },
+          {
+            "type": "color",
+            "id": "background",
+            "label": "Background",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color_background",
+            "id": "background_gradient",
+            "label": "Gradient",
+            "info": "Background gradient replaces background where possible."
+          },
+          {
+            "type": "header",
+            "content": "Primary Button Settings"
+          },
+          {
+            "type": "color",
+            "id": "primary_button_bg",
+            "label": "Primary Background Color",
+            "default": "#ffffff"
+          },
+          {
+            "type": "color_background",
+            "id": "primary_button_bg_gradient",
+            "label": "Primary Background Color (Gradient)",
+            "info": "will replace background color"
+          },
+          {
+            "type": "color",
+            "id": "primary_button_text",
+            "label": "Primary Text Color",
+            "default": "#121212"
+          },
+          {
+            "type": "color",
+            "id": "primary_button_border",
+            "label": "Primary Border Color"
+          },
+          {
+            "type": "color",
+            "id": "primary_button_bg_hover",
+            "label": "Primary Background Color - Hover",
+            "default": "#121212"
+          },
+          {
+            "type": "color_background",
+            "id": "primary_button_bg_gradient_hover",
+            "label": "Primary Background Color (Gradient) - Hover",
+            "info": "will replace background color"
+          },
+          {
+            "type": "color",
+            "id": "primary_button_text_hover",
+            "label": "Primary Text Color - Hover",
+            "default": "#ffffff"
+          },
+          {
+            "type": "color",
+            "id": "primary_button_border_hover",
+            "label": "Primary Border Color - Hover"
+          },
+          {
+            "type": "header",
+            "content": "Secondary Button Settings"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_bg",
+            "label": "Secondary Background Color",
+            "default": "#ffffff"
+          },
+          {
+            "type": "color_background",
+            "id": "secondary_button_bg_gradient",
+            "label": "Secondary Background Color (Gradient)",
+            "info": "will replace background color"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_text",
+            "label": "Secondary Text Color",
+            "default": "#121212"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_border",
+            "label": "Secondary Border Color"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_bg_hover",
+            "label": "Secondary Background Color - Hover",
+            "default": "#121212"
+          },
+          {
+            "type": "color_background",
+            "id": "secondary_button_bg_gradient_hover",
+            "label": "Secondary Background Color (Gradient) - Hover",
+            "info": "will replace background color"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_text_hover",
+            "label": "Secondary Text Color - Hover",
+            "default": "#ffffff"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_border_hover",
+            "label": "Secondary Border Color - Hover"
+          },
+          {
+            "type": "header",
+            "content": "Tertiary Button Settings"
+          },
+          {
+            "type": "color",
+            "id": "tertiary_button_bg",
+            "label": "Tertiary Background Color",
+            "default": "#ffffff"
+          },
+          {
+            "type": "color_background",
+            "id": "tertiary_button_bg_gradient",
+            "label": "Tertiary Background Color (Gradient)",
+            "info": "will replace background color"
+          },
+          {
+            "type": "color",
+            "id": "tertiary_button_text",
+            "label": "Tertiary Text Color",
+            "default": "#121212"
+          },
+          {
+            "type": "color",
+            "id": "tertiary_button_border",
+            "label": "Tertiary Border Color"
+          },
+          {
+            "type": "color",
+            "id": "tertiary_button_bg_hover",
+            "label": "Tertiary Background Color - Hover",
+            "default": "#121212"
+          },
+          {
+            "type": "color_background",
+            "id": "tertiary_button_bg_gradient_hover",
+            "label": "Tertiary Background Color (Gradient) - Hover",
+            "info": "will replace background color"
+          },
+          {
+            "type": "color",
+            "id": "tertiary_button_text_hover",
+            "label": "Tertiary Text Color - Hover",
+            "default": "#ffffff"
+          },
+          {
+            "type": "color",
+            "id": "tertiary_button_border_hover",
+            "label": "Tertiary Border Color - Hover"
+          },
+          {
+            "type": "header",
+            "content": "Additional Settings"
+          },
+          {
+            "type": "color",
+            "id": "icons",
+            "label": "Icons",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color",
+            "id": "links",
+            "label": "Links",
+            "default": "#121212"
+          },
+          {
+            "type": "color",
+            "id": "links_hover",
+            "label": "Links - Hover",
+            "default": "#121212"
+          }
+        ],
+        "role": {
+          "background": {
+            "solid": "background",
+            "gradient": "background_gradient"
+          },
+          "text": "text",
+          "primary_button": "primary_button_bg",
+          "on_primary_button": "primary_button_bg_hover",
+          "primary_button_border": "primary_button_border",
+          "secondary_button": "secondary_button_bg",
+          "on_secondary_button": "secondary_button_bg_hover",
+          "secondary_button_border": "secondary_button_border",
+          "icons": "icons",
+          "links": "links"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Custom Fonts",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Custom Font 1"
+      },
+      {
+        "type": "textarea",
+        "id": "custom_font_files_1",
+        "label": "Font files",
+        "info": "Separated by new line."
+      },
+      {
+        "type": "text",
+        "id": "custom_font_name_1",
+        "label": "Font Name"
+      },
+      {
+        "type": "textarea",
+        "id": "custom_font_weights_1",
+        "label": "Font Weights",
+        "info": "Separated by new line. Format: Font Weight:Font Style. Default font style is normal"
+      },
+      {
+        "type": "header",
+        "content": "Custom Font 2"
+      },
+      {
+        "type": "textarea",
+        "id": "custom_font_files_2",
+        "label": "Font files",
+        "info": "Separated by new line."
+      },
+      {
+        "type": "text",
+        "id": "custom_font_name_2",
+        "label": "Font Name"
+      },
+      {
+        "type": "textarea",
+        "id": "custom_font_weights_2",
+        "label": "Font Weights",
+        "info": "Separated by new line. Format: Font Weight:Font Style. Default font style is normal"
+      },
+      {
+        "type": "header",
+        "content": "Custom Font 3"
+      },
+      {
+        "type": "textarea",
+        "id": "custom_font_files_3",
+        "label": "Font files",
+        "info": "Separated by new line."
+      },
+      {
+        "type": "text",
+        "id": "custom_font_name_3",
+        "label": "Font Name"
+      },
+      {
+        "type": "textarea",
+        "id": "custom_font_weights_3",
+        "label": "Font Weights",
+        "info": "Separated by new line. Format: Font Weight:Font Style. Default font style is normal"
+      },
+      {
+        "type": "header",
+        "content": "Custom Font 4"
+      },
+      {
+        "type": "textarea",
+        "id": "custom_font_files_4",
+        "label": "Font files",
+        "info": "Separated by new line."
+      },
+      {
+        "type": "text",
+        "id": "custom_font_name_4",
+        "label": "Font Name"
+      },
+      {
+        "type": "textarea",
+        "id": "custom_font_weights_4",
+        "label": "Font Weights",
+        "info": "Separated by new line. Format: Font Weight:Font Style. Default font style is normal"
+      }
+    ]
+  },
+  {
+    "name": "Headings",
+    "settings": [
+      {
+        "type": "header",
+        "content": "H1 Settings"
+      },
+      {
+        "type": "text",
+        "id": "h1_font_family",
+        "label": "Font Family"
+      },
+      {
+        "type": "checkbox",
+        "id": "h1_uppercase",
+        "label": "Is Uppercase?",
+        "default": false
+      },
+      {
+        "type": "number",
+        "id": "h1_font_size_mobile",
+        "label": "Font Size - Mobile",
+        "default": 23
+      },
+      {
+        "type": "number",
+        "id": "h1_line_height_mobile",
+        "label": "Line Height - Mobile",
+        "default": 23
+      },
+      {
+        "type": "number",
+        "id": "h1_letter_spacing_mobile",
+        "label": "Letter Spacing - Mobile",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "h1_font_weight_mobile",
+        "label": "Font Weight - Mobile",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "number",
+        "id": "h1_font_size_desktop",
+        "label": "Font Size - Desktop",
+        "default": 47
+      },
+      {
+        "type": "number",
+        "id": "h1_line_height_desktop",
+        "label": "Line Height - Desktop",
+        "default": 47
+      },
+      {
+        "type": "number",
+        "id": "h1_letter_spacing_desktop",
+        "label": "Letter Spacing - Desktop",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "h1_font_weight_desktop",
+        "label": "Font Weight - Desktop",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "header",
+        "content": "H2 Settings"
+      },
+      {
+        "type": "text",
+        "id": "h2_font_family",
+        "label": "Font Family"
+      },
+      {
+        "type": "checkbox",
+        "id": "h2_uppercase",
+        "label": "Is Uppercase?",
+        "default": false
+      },
+      {
+        "type": "number",
+        "id": "h2_font_size_mobile",
+        "label": "Font Size - Mobile",
+        "default": 22
+      },
+      {
+        "type": "number",
+        "id": "h2_line_height_mobile",
+        "label": "Line Height - Mobile",
+        "default": 22
+      },
+      {
+        "type": "number",
+        "id": "h2_letter_spacing_mobile",
+        "label": "Letter Spacing - Mobile",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "h2_font_weight_mobile",
+        "label": "Font Weight - Mobile",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "number",
+        "id": "h2_font_size_desktop",
+        "label": "Font Size - Desktop",
+        "default": 39
+      },
+      {
+        "type": "number",
+        "id": "h2_line_height_desktop",
+        "label": "Line Height - Desktop",
+        "default": 39
+      },
+      {
+        "type": "number",
+        "id": "h2_letter_spacing_desktop",
+        "label": "Letter Spacing - Desktop",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "h2_font_weight_desktop",
+        "label": "Font Weight - Desktop",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "header",
+        "content": "H3 Settings"
+      },
+      {
+        "type": "text",
+        "id": "h3_font_family",
+        "label": "Font Family"
+      },
+      {
+        "type": "checkbox",
+        "id": "h3_uppercase",
+        "label": "Is Uppercase?",
+        "default": false
+      },
+      {
+        "type": "number",
+        "id": "h3_font_size_mobile",
+        "label": "Font Size - Mobile",
+        "default": 20
+      },
+      {
+        "type": "number",
+        "id": "h3_line_height_mobile",
+        "label": "Line Height - Mobile",
+        "default": 20
+      },
+      {
+        "type": "number",
+        "id": "h3_letter_spacing_mobile",
+        "label": "Letter Spacing - Mobile",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "h3_font_weight_mobile",
+        "label": "Font Weight - Mobile",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "number",
+        "id": "h3_font_size_desktop",
+        "label": "Font Size - Desktop",
+        "default": 33
+      },
+      {
+        "type": "number",
+        "id": "h3_line_height_desktop",
+        "label": "Line Height - Desktop",
+        "default": 33
+      },
+      {
+        "type": "number",
+        "id": "h3_letter_spacing_desktop",
+        "label": "Letter Spacing - Desktop",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "h3_font_weight_desktop",
+        "label": "Font Weight - Desktop",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "header",
+        "content": "H4 Settings"
+      },
+      {
+        "type": "text",
+        "id": "h4_font_family",
+        "label": "Font Family"
+      },
+      {
+        "type": "checkbox",
+        "id": "h4_uppercase",
+        "label": "Is Uppercase?",
+        "default": false
+      },
+      {
+        "type": "number",
+        "id": "h4_font_size_mobile",
+        "label": "Font Size - Mobile",
+        "default": 19
+      },
+      {
+        "type": "number",
+        "id": "h4_line_height_mobile",
+        "label": "Line Height - Mobile",
+        "default": 19
+      },
+      {
+        "type": "number",
+        "id": "h4_letter_spacing_mobile",
+        "label": "Letter Spacing - Mobile",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "h4_font_weight_mobile",
+        "label": "Font Weight - Mobile",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "number",
+        "id": "h4_font_size_desktop",
+        "label": "Font Size - Desktop",
+        "default": 27
+      },
+      {
+        "type": "number",
+        "id": "h4_line_height_desktop",
+        "label": "Line Height - Desktop",
+        "default": 27
+      },
+      {
+        "type": "number",
+        "id": "h4_letter_spacing_desktop",
+        "label": "Letter Spacing - Desktop",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "h4_font_weight_desktop",
+        "label": "Font Weight - Desktop",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "header",
+        "content": "H5 Settings"
+      },
+      {
+        "type": "text",
+        "id": "h5_font_family",
+        "label": "Font Family"
+      },
+      {
+        "type": "checkbox",
+        "id": "h5_uppercase",
+        "label": "Is Uppercase?",
+        "default": false
+      },
+      {
+        "type": "number",
+        "id": "h5_font_size_mobile",
+        "label": "Font Size - Mobile",
+        "default": 18
+      },
+      {
+        "type": "number",
+        "id": "h5_line_height_mobile",
+        "label": "Line Height - Mobile",
+        "default": 18
+      },
+      {
+        "type": "number",
+        "id": "h5_letter_spacing_mobile",
+        "label": "Letter Spacing - Mobile",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "h5_font_weight_mobile",
+        "label": "Font Weight - Mobile",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "number",
+        "id": "h5_font_size_desktop",
+        "label": "Font Size - Desktop",
+        "default": 23
+      },
+      {
+        "type": "number",
+        "id": "h5_line_height_desktop",
+        "label": "Line Height - Desktop",
+        "default": 23
+      },
+      {
+        "type": "number",
+        "id": "h5_letter_spacing_desktop",
+        "label": "Letter Spacing - Desktop",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "h5_font_weight_desktop",
+        "label": "Font Weight - Desktop",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "header",
+        "content": "H6 Settings"
+      },
+      {
+        "type": "text",
+        "id": "h6_font_family",
+        "label": "Font Family"
+      },
+      {
+        "type": "checkbox",
+        "id": "h6_uppercase",
+        "label": "Is Uppercase?",
+        "default": false
+      },
+      {
+        "type": "number",
+        "id": "h6_font_size_mobile",
+        "label": "Font Size - Mobile",
+        "default": 17
+      },
+      {
+        "type": "number",
+        "id": "h6_line_height_mobile",
+        "label": "Line Height - Mobile",
+        "default": 17
+      },
+      {
+        "type": "number",
+        "id": "h6_letter_spacing_mobile",
+        "label": "Letter Spacing - Mobile",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "h6_font_weight_mobile",
+        "label": "Font Weight - Mobile",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "number",
+        "id": "h6_font_size_desktop",
+        "label": "Font Size - Desktop",
+        "default": 19
+      },
+      {
+        "type": "number",
+        "id": "h6_line_height_desktop",
+        "label": "Line Height - Desktop",
+        "default": 19
+      },
+      {
+        "type": "number",
+        "id": "h6_letter_spacing_desktop",
+        "label": "Letter Spacing - Desktop",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "h6_font_weight_desktop",
+        "label": "Font Weight - Desktop",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "default": "400"
+      }
+    ]
+  },
+  {
+    "name": "Paragraph",
+    "settings": [
+      {
+        "type": "text",
+        "id": "paragraph_font_family",
+        "label": "Font Family"
+      },
+      {
+        "type": "select",
+        "id": "paragraph_font_weight",
+        "label": "Font Weight",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "header",
+        "content": "Mobile Settings"
+      },
+      {
+        "type": "number",
+        "id": "paragraph_xsmall_font_size_mobile",
+        "label": "xSmall Font Size",
+        "default": 12
+      },
+      {
+        "type": "number",
+        "id": "paragraph_small_font_size_mobile",
+        "label": "Small Font Size",
+        "default": 14
+      },
+      {
+        "type": "number",
+        "id": "paragraph_regular_font_size_mobile",
+        "label": "Regular Font Size",
+        "default": 16
+      },
+      {
+        "type": "number",
+        "id": "paragraph_large_font_size_mobile",
+        "label": "Large Font Size",
+        "default": 18
+      },
+      {
+        "type": "number",
+        "id": "paragraph_xlarge_font_size_mobile",
+        "label": "xLarge Font Size",
+        "default": 20
+      },
+      {
+        "type": "header",
+        "content": "Desktop Settings"
+      },
+      {
+        "type": "number",
+        "id": "paragraph_xsmall_font_size_desktop",
+        "label": "xSmall Font Size",
+        "default": 12
+      },
+      {
+        "type": "number",
+        "id": "paragraph_small_font_size_desktop",
+        "label": "Small Font Size",
+        "default": 14
+      },
+      {
+        "type": "number",
+        "id": "paragraph_regular_font_size_desktop",
+        "label": "Regular Font Size",
+        "default": 16
+      },
+      {
+        "type": "number",
+        "id": "paragraph_large_font_size_desktop",
+        "label": "Large Font Size",
+        "default": 18
+      },
+      {
+        "type": "number",
+        "id": "paragraph_xlarge_font_size_desktop",
+        "label": "xLarge Font Size",
+        "default": 20
+      },
+      {
+        "type": "header",
+        "content": "Body Settings"
+      },
+      {
+        "type": "select",
+        "id": "body_font_size",
+        "label": "Body Font Size",
+        "options": [
+          {
+            "value": "xsmall",
+            "label": "xSmall"
+          },
+          {
+            "value": "small",
+            "label": "Small"
+          },
+          {
+            "value": "regular",
+            "label": "Regular"
+          },
+          {
+            "value": "large",
+            "label": "Large"
+          },
+          {
+            "value": "xlarge",
+            "label": "xlarge"
+          }
+        ],
+        "default": "regular"
+      }
+    ]
+  },
+  {
+    "name": "Button Settings",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Small Button Settings"
+      },
+      {
+        "type": "number",
+        "id": "small_button_x_padding_mobile",
+        "label": "X Padding - Mobile",
+        "default": 10
+      },
+      {
+        "type": "number",
+        "id": "small_button_y_padding_mobile",
+        "label": "Y Padding - Mobile",
+        "default": 10
+      },
+      {
+        "type": "number",
+        "id": "small_button_x_padding_desktop",
+        "label": "X Padding - Desktop",
+        "default": 10
+      },
+      {
+        "type": "number",
+        "id": "small_button_y_padding_desktop",
+        "label": "Y Padding - Desktop",
+        "default": 10
+      },
+      {
+        "type": "number",
+        "id": "small_button_font_size_mobile",
+        "label": "Font Size - Mobile",
+        "default": 14
+      },
+      {
+        "type": "number",
+        "id": "small_button_font_size_desktop",
+        "label": "Font Size - Desktop",
+        "default": 14
+      },
+
+      {
+        "type": "header",
+        "content": "Medium Button Settings"
+      },
+      {
+        "type": "number",
+        "id": "medium_button_x_padding_mobile",
+        "label": "X Padding - Mobile",
+        "default": 20
+      },
+      {
+        "type": "number",
+        "id": "medium_button_y_padding_mobile",
+        "label": "Y Padding - Mobile",
+        "default": 20
+      },
+      {
+        "type": "number",
+        "id": "medium_button_x_padding_desktop",
+        "label": "X Padding - Desktop",
+        "default": 20
+      },
+      {
+        "type": "number",
+        "id": "medium_button_y_padding_desktop",
+        "label": "Y Padding - Desktop",
+        "default": 20
+      },
+      {
+        "type": "number",
+        "id": "medium_button_font_size_mobile",
+        "label": "Font Size - Mobile",
+        "default": 16
+      },
+      {
+        "type": "number",
+        "id": "medium_button_font_size_desktop",
+        "label": "Font Size - Desktop",
+        "default": 16
+      },
+
+      {
+        "type": "header",
+        "content": "Large Button Settings"
+      },
+      {
+        "type": "number",
+        "id": "large_button_x_padding_mobile",
+        "label": "X Padding - Mobile",
+        "default": 30
+      },
+      {
+        "type": "number",
+        "id": "large_button_y_padding_mobile",
+        "label": "Y Padding - Mobile",
+        "default": 30
+      },
+      {
+        "type": "number",
+        "id": "large_button_x_padding_desktop",
+        "label": "X Padding - Desktop",
+        "default": 30
+      },
+      {
+        "type": "number",
+        "id": "large_button_y_padding_desktop",
+        "label": "Y Padding - Desktop",
+        "default": 30
+      },
+      {
+        "type": "number",
+        "id": "large_button_font_size_mobile",
+        "label": "Font Size - Mobile",
+        "default": 18
+      },
+      {
+        "type": "number",
+        "id": "large_button_font_size_desktop",
+        "label": "Font Size - Desktop",
+        "default": 18
+      },
+
+      {
+        "type": "header",
+        "content": "Primary Button Settings"
+      },
+      {
+        "type": "text",
+        "id": "primary_button_font_family",
+        "label": "Font Family"
+      },
+      {
+        "type": "range",
+        "id": "primary_button_border_width",
+        "min": 0,
+        "max": 5,
+        "step": 0.5,
+        "unit": "px",
+        "label": "Border Width",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "primary_button_border_radius",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "label": "Border Radius",
+        "default": 0
+      },
+
+      {
+        "type": "header",
+        "content": "Secondary Button Settings"
+      },
+      {
+        "type": "text",
+        "id": "secondary_button_font_family",
+        "label": "Font Family"
+      },
+      {
+        "type": "range",
+        "id": "secondary_button_border_width",
+        "min": 0,
+        "max": 5,
+        "step": 0.5,
+        "unit": "px",
+        "label": "Border Width",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "secondary_button_border_radius",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "label": "Border Radius",
+        "default": 0
+      },
+
+      {
+        "type": "header",
+        "content": "Tertiary Button Settings"
+      },
+      {
+        "type": "text",
+        "id": "tertiary_button_font_family",
+        "label": "Font Family"
+      },
+      {
+        "type": "range",
+        "id": "tertiary_button_border_width",
+        "min": 0,
+        "max": 5,
+        "step": 0.5,
+        "unit": "px",
+        "label": "Border Width",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "tertiary_button_border_radius",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "label": "Border Radius",
+        "default": 0
+      }
+    ]
+  },
+  {
+    "name": "Header Typography",
+    "settings": [
+      {
+        "type": "text",
+        "id": "header_font_family",
+        "label": "Font Family"
+      },
+      {
+        "type": "checkbox",
+        "id": "header_uppercase",
+        "label": "Is Uppercase?",
+        "default": false
+      },
+      {
+        "type": "number",
+        "id": "header_font_size_mobile",
+        "label": "Font Size - Mobile",
+        "default": 20
+      },
+      {
+        "type": "number",
+        "id": "header_line_height_mobile",
+        "label": "Line Height - Mobile",
+        "default": 20
+      },
+      {
+        "type": "number",
+        "id": "header_letter_spacing_mobile",
+        "label": "Letter Spacing - Mobile",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "header_font_weight_mobile",
+        "label": "Font Weight - Mobile",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "number",
+        "id": "header_font_size_desktop",
+        "label": "Font Size - Desktop",
+        "default": 33
+      },
+      {
+        "type": "number",
+        "id": "header_line_height_desktop",
+        "label": "Line Height - Desktop",
+        "default": 33
+      },
+      {
+        "type": "number",
+        "id": "header_letter_spacing_desktop",
+        "label": "Letter Spacing - Desktop",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "header_font_weight_desktop",
+        "label": "Font Weight - Desktop",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "default": "400"
+      }
+    ]
+  },
+  {
+    "name": "Footer Typography",
+    "settings": [
+      {
+        "type": "text",
+        "id": "footer_font_family",
+        "label": "Font Family"
+      },
+      {
+        "type": "checkbox",
+        "id": "footer_uppercase",
+        "label": "Is Uppercase?",
+        "default": false
+      },
+      {
+        "type": "number",
+        "id": "footer_font_size_mobile",
+        "label": "Font Size - Mobile",
+        "default": 14
+      },
+      {
+        "type": "number",
+        "id": "footer_line_height_mobile",
+        "label": "Line Height - Mobile",
+        "default": 14
+      },
+      {
+        "type": "number",
+        "id": "footer_letter_spacing_mobile",
+        "label": "Letter Spacing - Mobile",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "footer_font_weight_mobile",
+        "label": "Font Weight - Mobile",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "number",
+        "id": "footer_font_size_desktop",
+        "label": "Font Size - Desktop",
+        "default": 18
+      },
+      {
+        "type": "number",
+        "id": "footer_line_height_desktop",
+        "label": "Line Height - Desktop",
+        "default": 18
+      },
+      {
+        "type": "number",
+        "id": "footer_letter_spacing_desktop",
+        "label": "Letter Spacing - Desktop",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "footer_font_weight_desktop",
+        "label": "Font Weight - Desktop",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "default": "400"
+      }
+    ]
+  },
+  {
+    "name": "Gutter Sizes",
+    "settings": [
+      {
+        "type": "text",
+        "id": "gutter_size_small",
+        "label": "Small",
+        "default": "16px",
+        "info": "Include units (eg. px, vw, rem )"
+      },
+      {
+        "type": "text",
+        "id": "gutter_size_medium",
+        "label": "Medium",
+        "default": "32px",
+        "info": "Include units (eg. px, vw, rem )"
+      },
+      {
+        "type": "text",
+        "id": "gutter_size_large",
+        "label": "Large",
+        "default": "64px",
+        "info": "Include units (eg. px, vw, rem )"
+      },
+    ]
+  },
+  {
+    "name": "t:settings_schema.social-media.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.social-media.settings.header.content"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter_link",
+        "label": "t:settings_schema.social-media.settings.social_twitter_link.label",
+        "info": "t:settings_schema.social-media.settings.social_twitter_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "t:settings_schema.social-media.settings.social_facebook_link.label",
+        "info": "t:settings_schema.social-media.settings.social_facebook_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "t:settings_schema.social-media.settings.social_pinterest_link.label",
+        "info": "t:settings_schema.social-media.settings.social_pinterest_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "t:settings_schema.social-media.settings.social_instagram_link.label",
+        "info": "t:settings_schema.social-media.settings.social_instagram_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok_link",
+        "label": "t:settings_schema.social-media.settings.social_tiktok_link.label",
+        "info": "t:settings_schema.social-media.settings.social_tiktok_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_tumblr_link",
+        "label": "t:settings_schema.social-media.settings.social_tumblr_link.label",
+        "info": "t:settings_schema.social-media.settings.social_tumblr_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_snapchat_link",
+        "label": "t:settings_schema.social-media.settings.social_snapchat_link.label",
+        "info": "t:settings_schema.social-media.settings.social_snapchat_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube_link",
+        "label": "t:settings_schema.social-media.settings.social_youtube_link.label",
+        "info": "t:settings_schema.social-media.settings.social_youtube_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_vimeo_link",
+        "label": "t:settings_schema.social-media.settings.social_vimeo_link.label",
+        "info": "t:settings_schema.social-media.settings.social_vimeo_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_threads_link",
+        "label": "Threads",
+        "info": "https:\/\/www.threads.net\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "linked_in_link",
+        "label": "Linked In",
+        "info": "https:\/\/www.linkedin.com\/showcase\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "spotify_link",
+        "label": "Spotify",
+        "info": "https:\/\/www.linkedin.com\/showcase\/shopify"
+      }
+    ]
+  }
+]

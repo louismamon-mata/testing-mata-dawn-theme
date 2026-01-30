@@ -1,0 +1,13 @@
+{% assign height = section.settings.height | default: "0" | append: "px" %}
+{% assign height_sticky = section.settings.height | default: "0" | append: "px" %}
+{% assign gutter_mobile = section.settings.gutter_mobile | default: "0" | append: "px" %}
+{% assign gutter_desktop = section.settings.gutter_desktop | default: "0" | append: "px" %}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --header-height: {{ height }};
+    --header-height-sticky: {{ height_sticky }};
+    --gutter-mobile: {{ gutter_mobile }};
+    --gutter-desktop: {{ gutter_desktop }};
+  }
+</style>

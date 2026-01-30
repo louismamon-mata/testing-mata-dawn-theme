@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "container_width": "",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 25,
+        "bottom_spacing_mobile": 25,
+        "top_spacing_desktop": 50,
+        "bottom_spacing_desktop": 50,
+        "color_scheme": "",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "mata_blog_grid_H4pWwL": {
+      "type": "mata__blog-grid",
+      "settings": {
+        "show_current_blog_articles": true,
+        "container_width": "full",
+        "gutter_size_mobile": "gutter-medium",
+        "gutter_size_desktop": "gutter-medium--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 32,
+        "bottom_spacing_mobile": 32,
+        "top_spacing_desktop": 32,
+        "bottom_spacing_desktop": 32,
+        "color_scheme": "",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mata_blog_grid_H4pWwL"
+  ]
+}

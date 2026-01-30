@@ -1,0 +1,50 @@
+{
+  "name": "MATA-Dawn-Theme",
+  "version": "1.0.0",
+  "description": "A Dawn theme based Shopify theme made by MATA",
+  "main": "gulpfile.js",
+  "scripts": {
+    "styles:theme": "gulp sass",
+    "styles": "run-s styles:**",
+    "watch:shopify": "shopify theme serve",
+    "watch:gulp": "gulp",
+    "watch": "run-p watch:**",
+    "dev:shopify-3.0": "shopify theme dev --store mata-dev-test-store-001.myshopify.com",
+    "dev:gulp": "gulp",
+    "dev": "run-p dev:**",
+    "build": "npm run styles",
+    "switch": "shopify switch --store=mata-dev-test-store-001.myshopify.com",
+    "pull": "shopify theme pull -d --nodelete"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mata-services/mata-dawn-theme"
+  },
+  "keywords": [
+    "shopify",
+    "liquid"
+  ],
+  "author": "Manufactur",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/mata-services/mata-dawn-theme/issues"
+  },
+  "homepage": "https://github.com/mata-services/mata-dawn-themer#readme",
+  "devDependencies": {
+    "chokidar": "^3.6.0",
+    "gulp": "^4.0.2",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-concat": "^2.6.1",
+    "gulp-minify": "^3.0.0",
+    "gulp-order": "^1.2.0",
+    "gulp-rename": "^2.0.0",
+    "gulp-sass": "^5.0.0",
+    "gulp-sourcemaps": "^2.6.5",
+    "gulp-terser": "^2.1.0",
+    "npm-run-all": "^4.1.5",
+    "sass": "^1.38.1"
+  },
+  "dependencies": {
+    "shopify": "^0.1.0"
+  }
+}

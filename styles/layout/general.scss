@@ -1,0 +1,33 @@
+body {
+  font-family: $paragraph-font-family;
+
+  html, & {
+    min-height: 100vh;
+  }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  word-wrap: normal !important;
+
+  &:focus {
+    z-index: 9999;
+    position: inherit;
+    width: auto;
+    height: auto;
+    clip: auto;
+    width: rem-calc( 10px );
+  }
+}
+
+a,
+button {
+  color: inherit;
+}

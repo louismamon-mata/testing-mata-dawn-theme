@@ -1,0 +1,33 @@
+<script>
+  function loadStylesheets(stylesheetUrls) {
+    // Helper function to check if a stylesheet with the given URL exists in the DOM
+    function stylesheetExists(url) {
+      const links = document.querySelectorAll('link[rel="stylesheet"]');
+      for (let i = 0; i < links.length; i++) {
+        if (links[i].href === url) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    // Remove duplicate URLs from the array
+    const uniqueStylesheetUrls = Array.from(new Set(stylesheetUrls));
+
+    // Loop through the array of unique stylesheet URLs
+    uniqueStylesheetUrls.forEach((url) => {
+      // Check if the stylesheet is already in the DOM
+      if (!stylesheetExists(url)) {
+        // If not, create a new link element and append it to the head
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = url;
+        document.head.appendChild(link);
+        console.log(`Stylesheet added: ${url}`);
+      } else {
+        console.log(`Stylesheet already exists: ${url}`);
+      }
+    });
+  }
+  loadStylesheets(window.sectionStylesheets);
+</script>

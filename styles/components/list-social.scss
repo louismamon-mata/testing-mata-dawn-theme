@@ -1,0 +1,33 @@
+.list-social {
+  list-style-type: none;
+  display: flex;
+  flex-wrap: wrap;
+  
+  &__item {
+      margin-right: rem-calc( 16px );
+
+      a {
+          display: block;
+          width: rem-calc( 52px );
+          height: rem-calc( 52px );
+          // padding: rem-calc( 10px );
+          // border-radius: 50%;
+          // border: $global-border;
+          // border-width: rem-calc( 2px );
+          @include transition( .2s all $sharp_ease );
+
+          &:hover {
+              color: $color-accent-2;
+          }
+
+          svg {
+              width: 100%;
+              height: 100%;
+
+              path {
+                  fill: currentColor;
+              }
+          }
+      }
+  }
+}

@@ -1,0 +1,70 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "mata_product_top_BRz6CA": {
+      "type": "mata-product__top",
+      "blocks": {
+        "heading_FbdCG3": {
+          "type": "heading",
+          "settings": {
+            "text": "Heading",
+            "style": "h1",
+            "tag": "h2"
+          }
+        },
+        "text_khmeBt": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Voluptatum ratione libero quos ullam beatae fugiat id asperiores suscipit aperiam dolore?</p>",
+            "style": ""
+          }
+        },
+        "button_qnfVYn": {
+          "type": "button",
+          "settings": {
+            "label": "Button Label",
+            "url": "",
+            "type": "primary",
+            "size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_FbdCG3",
+        "text_khmeBt",
+        "button_qnfVYn"
+      ],
+      "settings": {
+        "container_width": "",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 25,
+        "bottom_spacing_mobile": 25,
+        "top_spacing_desktop": 50,
+        "bottom_spacing_desktop": 50,
+        "color_scheme": "",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mata_product_top_BRz6CA"
+  ]
+}

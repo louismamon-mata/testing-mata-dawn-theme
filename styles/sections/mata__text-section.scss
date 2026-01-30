@@ -1,0 +1,14 @@
+@import './styles/utils/util';
+@import './styles/utils/variables';
+@import './styles/tools/mixin';
+.mata__text-section {
+  .section-blocks {
+    .section-heading,
+    .section-text {
+      margin-bottom: rem-calc( 24px );
+    }
+    .section-text {
+      line-height: 1.56em;
+    }
+  }
+}

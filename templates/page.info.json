@@ -1,0 +1,65 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+      }
+    },
+    "mata_image_text_7zpU8i": {
+      "type": "mata__image-text",
+      "blocks": {
+        "heading_DnfT4m": {
+          "type": "heading",
+          "settings": {
+            "text": "Type 7 was the name of the first prototype for what developed into the quintessential Porsche: the 911. Porsche realized even then, that it takes two basic components in order to drive innovation and achieve perfection: radical thinking and courageous action.",
+            "style": "h5",
+            "tag": "h2"
+          }
+        },
+        "heading_hjDxJ8": {
+          "type": "heading",
+          "settings": {
+            "text": "Using those two criteria as our compass, we have built Type 7 into storytelling platform that travels the world in search of those who are driven.",
+            "style": "h5",
+            "tag": "h2"
+          }
+        },
+        "contact_B9pTaz": {
+          "type": "contact",
+          "settings": {
+            "heading": "CONTACT US",
+            "email": "hello@type7.com",
+            "show_social_links": true
+          }
+        }
+      },
+      "block_order": [
+        "heading_DnfT4m",
+        "heading_hjDxJ8",
+        "contact_B9pTaz"
+      ],
+      "settings": {
+        "image": "shopify:\/\/shop_images\/D_Wprt3_001.jpg",
+        "order_mobile": "text-top",
+        "order_desktop": "text-left",
+        "container_width": "full",
+        "gutter_size_mobile": "gutter-medium",
+        "gutter_size_desktop": "gutter-medium--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 24,
+        "bottom_spacing_mobile": 24,
+        "top_spacing_desktop": 24,
+        "bottom_spacing_desktop": 24,
+        "color_scheme": "",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mata_image_text_7zpU8i"
+  ]
+}

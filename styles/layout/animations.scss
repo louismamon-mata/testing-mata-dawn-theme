@@ -1,0 +1,31 @@
+.fade-in {
+  animation-name: fadeIn;
+  animation-duration: 800ms;
+  animation-timing-function: ease-in-out;
+  animation-delay: 0ms;
+  animation-fill-mode: both;
+  animation-iteration-count: 1;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: unset;
+  }
+  100% {
+    opacity: 1;
+    transform: unset;
+  }
+}
+
+@keyframes zoom-in {
+  0% {
+    opacity: 0;
+    transform: perspective(1px) scale(0.9);
+  }
+  
+  100% {
+    opacity: 1;
+    transform: perspective(1px) scale(1);
+  }
+}

@@ -1,0 +1,77 @@
+@import './styles/utils/util';
+@import './styles/utils/variables';
+@import './styles/tools/mixin';
+.mata__article-content {
+  .section-blocks {
+    display: flex;
+    justify-content: stretch;
+    align-items: stretch;
+    flex-wrap: wrap;
+    &__inner {
+      width: 100%;
+      @include breakpoint( large up ) {
+        width: 50%;
+        padding-right: rem-calc( 50px );
+      }
+
+      &:not(:last-child) {
+        margin-bottom: rem-calc( 16px );
+      }
+    }
+    .section-heading {
+      text-transform: unset;
+      letter-spacing: rem-calc( 1px );
+      @include antialiased;
+
+      &:not(:last-child) {
+        margin-bottom: rem-calc( 12px );
+
+        @include breakpoint( large up ) {
+          margin-bottom: rem-calc( 16px );
+        }
+      }
+
+      &.h2 {
+        line-height: rem-calc( 37px );
+
+        @include breakpoint( large up ) {
+          line-height: rem-calc( 38px );
+        }
+      }
+    }
+
+    .section-text {
+      @include breakpoint( medium down ) {
+        @include regular;
+        line-height: rem-calc( 22px );
+        @include antialiased;
+      }
+    }
+  }
+
+  .article-content {
+    &__sub-info {
+      width: 100%;
+      margin-top: rem-calc( 32px );
+      @include breakpoint( large up ) {
+        margin: 0;
+        padding-left: rem-calc( 73px );
+        width: 50%;
+      }
+
+      p {
+        @include xsmall;
+        line-height: rem-calc( 15px );
+        letter-spacing: rem-calc( 1px );
+        margin: 0 0 rem-calc( 4px );
+        font-weight: 400;
+        text-transform: uppercase;
+        @include antialiased;
+
+        @include breakpoint( large up ) {
+          margin-bottom: rem-calc( 8px );
+        }
+      }
+    }
+  }
+}

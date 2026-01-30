@@ -1,0 +1,257 @@
+{% render 'style-tags__section', asset_file_name: "mata__style-guide.css" %}
+{% assign section_id = section.settings.section_id | default: section.id %}
+{% render 'section__color-scheme', id: section_id, color_scheme: section.settings.color_scheme.settings %}
+{% render 'section__background', id: section_id, color: section.settings.background_color, image: section.settings.background_image %}
+
+{% assign container_width = section.settings.container_width %}
+{% assign text_alignment = section.settings.text_alignment %}
+{% assign gutter_size_mobile = section.settings.gutter_size_mobile %}
+{% assign gutter_size_desktop = section.settings.gutter_size_desktop %}
+{% assign section_class = section.settings.section_class %}
+
+{%- capture spacing_styles -%}
+--top-spacing-mobile: {{ section.settings.top_spacing_mobile }}px;
+--bottom-spacing-mobile: {{ section.settings.bottom_spacing_mobile }}px;
+--top-spacing-desktop: {{ section.settings.top_spacing_desktop }}px;
+--bottom-spacing-desktop: {{ section.settings.bottom_spacing_desktop }}px;
+{%- endcapture -%}
+
+<div 
+  id="{{- section_id -}}"
+  class="shopify-section__inner background {{ section_class }}">
+
+  <div class="grid-container {{ container_width }} {{ gutter_size_mobile }} {{ gutter_size_desktop }}"
+    style="
+      {{- spacing_styles -}}
+    ">
+    <div class="grid-x">
+      <div class="cell small-12 section-blocks {{ text_alignment }}">
+        <h1>Heading 1</h1>
+        <h2>Heading 2</h2>
+        <h3>Heading 3</h3>
+        <h4>Heading 4</h4>
+        <h5>Heading 5</h5>
+        <h6>Heading 6</h6>
+        <br>
+        <p class="xlarge">xLarge Paragraph</p>
+        <p class="large">Large Paragraph</p>
+        <p class="regular">Regular Paragraph</p>
+        <p class="small">Small Paragraph</p>
+        <p class="xsmall">xSmall Paragraph</p>
+        <br>
+        <button class="button large" 
+          data-cart-add="48454854377640"
+          data-open="offCanvasCart">
+          <span>Add To Cart</span>
+        </button>
+        <br>
+        <button class="button small">
+          <span>Small Button</span>
+        </button>
+        <button class="button medium">
+          <span>Medium Button</span>
+        </button>
+        <button class="button large">
+          <span>Large Button</span>
+        </button>
+        <br><br>
+        <button class="button primary">
+          <span>Primary Button</span>
+        </button>
+        <button class="button secondary">
+          <span>Secondary Button</span>
+        </button>
+        <button class="button tertiary">
+          <span>Tertiary Button</span>
+        </button>
+        <br><br>
+        <button class="button small underline">
+          <span>Small Link</span>
+        </button>
+        <button class="button medium underline">
+          <span>Medium Link</span>
+        </button>
+        <button class="button large underline">
+          <span>Large Link</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Style Guide",
+    "tag": "section",
+    "class": "mata__style-guide",
+    "disabled_on": {
+      "groups": ["header","footer","custom.offcanvas"]
+    },
+    "settings": [
+      {
+        "type": "header",
+        "content": "Layout Settings"
+      },
+      {
+        "type": "select",
+        "id": "container_width",
+        "label": "Container Width",
+        "options": [
+          {
+            "value": "",
+            "label": "Contain"
+          },
+          {
+            "value": "full",
+            "label": "Full"
+          }
+        ],
+        "default": ""
+      },
+      {
+        "type": "select",
+        "id": "gutter_size_mobile",
+        "label": "Gutter Size - Mobile",
+        "options": [
+          {
+            "value": "gutter-none",
+            "label": "None"
+          },
+          {
+            "value": "gutter-small",
+            "label": "Small"
+          },
+          {
+            "value": "gutter-medium",
+            "label": "Medium"
+          },
+          {
+            "value": "gutter-large",
+            "label": "Large"
+          }
+        ],
+        "default": "gutter-none",
+        "info": "Gutter size values can be adjusted via Theme Settings > Gutter Sizes"
+      },
+      {
+        "type": "select",
+        "id": "gutter_size_desktop",
+        "label": "Gutter Size - Desktop",
+        "options": [
+          {
+            "value": "gutter-none--desktop",
+            "label": "None"
+          },
+          {
+            "value": "gutter-small--desktop",
+            "label": "Small"
+          },
+          {
+            "value": "gutter-medium--desktop",
+            "label": "Medium"
+          },
+          {
+            "value": "gutter-large--desktop",
+            "label": "Large"
+          }
+        ],
+        "default": "gutter-none--desktop",
+        "info": "Gutter size values can be adjusted via Theme Settings > Gutter Sizes"
+      },
+      {
+        "type": "select",
+        "id": "text_alignment",
+        "label": "Text Alignment",
+        "options": [
+          {
+            "value": "text-left",
+            "label": "Left"
+          },
+          {
+            "value": "text-center",
+            "label": "Center"
+          },
+          {
+            "value": "text-right",
+            "label": "Right"
+          }
+        ],
+        "default": "text-left"
+      },
+      {
+        "type": "header",
+        "content": "Spacing Settings"
+      },
+      {
+        "type": "number",
+        "id": "top_spacing_mobile",
+        "label": "Top Spacing - Mobile",
+        "default": 25
+      },
+      {
+        "type": "number",
+        "id": "bottom_spacing_mobile",
+        "label": "Bottom Spacing - Mobile",
+        "default": 25
+      },
+      {
+        "type": "number",
+        "id": "top_spacing_desktop",
+        "label": "Top Spacing - Desktop",
+        "default": 50
+      },
+      {
+        "type": "number",
+        "id": "bottom_spacing_desktop",
+        "label": "Bottom Spacing - Desktop",
+        "default": 50
+      },
+      {
+        "type": "header",
+        "content": "Color Settings"
+      },
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "default": "scheme_1",
+        "label": "Color Scheme"
+      },
+      {
+        "type": "header",
+        "content": "Background Settings"
+      },
+      {
+        "type": "image_picker",
+        "id": "background_image",
+        "label": "Background Image"
+      },
+      {
+        "type": "color_background",
+        "id": "background_color",
+        "label": "Background",
+        "info": "This will override the background value on Color Scheme settings."
+      },
+      {
+        "type": "header",
+        "content": "Section Settings"
+      },
+      {
+        "type": "text",
+        "id": "section_id",
+        "label": "Section ID"
+      },
+      {
+        "type": "text",
+        "id": "section_class",
+        "label": "Section Class"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Style Guide",
+        "blocks": [
+        ]
+      }
+    ]
+  }
+{% endschema %}

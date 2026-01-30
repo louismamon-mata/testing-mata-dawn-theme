@@ -1,0 +1,559 @@
+{% render 'style-tags__section', asset_file_name: "mata__image-text.css" %}
+{% assign section_id = section.settings.section_id | default: section.id %}
+{% render 'section__color-scheme', id: section_id, color_scheme: section.settings.color_scheme.settings %}
+{% render 'section__background', id: section_id, color: section.settings.background_color, image: section.settings.background_image %}
+
+{% assign container_width = section.settings.container_width %}
+{% assign text_alignment = section.settings.text_alignment %}
+{% assign gutter_size_mobile = section.settings.gutter_size_mobile %}
+{% assign gutter_size_desktop = section.settings.gutter_size_desktop %}
+{% assign section_class = section.settings.section_class %}
+{% assign buttons = section.blocks | where: 'type', "button" %}
+{% assign first_button = buttons | first %}
+{% assign contact = section.blocks | where: "type", "contact" | first %}
+
+{% if section.settings.order_mobile == "text-top" %}
+  {% assign text_order_mobile_class = "small-order-1" %}
+  {% assign media_order_mobile_class = "small-order-2" %}
+{% else %}
+  {% assign text_order_mobile_class = "small-order-2" %}
+  {% assign media_order_mobile_class = "small-order-1" %}
+{% endif %}
+
+{% if section.settings.order_desktop == "text-left" %}
+  {% assign text_order_desktop_class = "large-order-1" %}
+  {% assign media_order_desktop_class = "large-order-2" %}
+{% else %}
+  {% assign text_order_desktop_class = "large-order-2" %}
+  {% assign media_order_desktop_class = "large-order-1" %}
+{% endif %}
+
+{%- capture spacing_styles -%}
+--top-spacing-mobile: {{ section.settings.top_spacing_mobile }}px;
+--bottom-spacing-mobile: {{ section.settings.bottom_spacing_mobile }}px;
+--top-spacing-desktop: {{ section.settings.top_spacing_desktop }}px;
+--bottom-spacing-desktop: {{ section.settings.bottom_spacing_desktop }}px;
+{%- endcapture -%}
+
+{%- comment -%}
+ Custom Content
+{%- endcomment -%}
+{%- capture custom_content -%}
+  <div class="image-text">
+    {% render 'component__lazyload-image',
+      image: section.settings.image,
+      alt: section.settings.image.alt,
+      width: 1440 %}
+  </div>
+{%- endcapture -%}
+
+<div 
+  id="{{- section_id -}}"
+  class="shopify-section__inner background {{ section_class }}">
+
+  <div class="grid-container {{ container_width }}"
+    style="
+      {{- spacing_styles -}}
+    ">
+    <div class="grid-x">
+      <div class="cell small-12 large-6 section-blocks {{ gutter_size_mobile }} {{ gutter_size_desktop }} {{ text_alignment }} {{ text_order_mobile_class }} {{ text_order_desktop_class }}">
+        <div class="section-blocks__inner">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when "heading" -%}
+                {% render 'section__block-renderer', type: "heading", settings: block.settings %}
+
+              {%- when "text" -%}
+                {% render 'section__block-renderer', type: "text", settings: block.settings %}
+
+              {%- when "button" -%}
+                {% if first_button.id == block.id %}
+                  <div class="button-set">
+                    {% for button in buttons %}
+                      {% render 'section__block-renderer', type: "button", settings: button.settings %}
+                    {%- endfor -%}
+                  </div>
+                {% endif %}
+
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+
+        {% if contact != blank %}
+          <div class="image-text__contact">
+            {% if contact.settings.heading != blank %}
+              <h3 class="h6">
+                {{ contact.settings.heading }}
+              </h3>
+            {% endif %}
+            {% if contact.settings.email != blank %}
+              <a href="mailto:{{ contact.settings.email }}"
+                aria-label="mail to {{ contact.settings.email }}"
+                title="mail to {{ contact.settings.email }}">
+                <span class="visually-hidden">mail to</span>
+                {{ contact.settings.email }}
+              </a>
+            {% endif %}
+            {% if contact.settings.show_social_links %}
+              {% render 'component__social-links' %}
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="cell small-12 large-6 image-text__wrapper {{ media_order_mobile_class }} {{ media_order_desktop_class }}">
+        {{ custom_content }}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  onReady( () => {
+    //insert code here
+  } );
+</script>
+
+{% schema %}
+  {
+    "name": "Image/Text Section",
+    "tag": "section",
+    "class": "mata__image-text",
+    "disabled_on": {
+      "groups": ["header","footer","custom.offcanvas"]
+    },
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image"
+      },
+      {
+        "type": "header",
+        "content": "Order Settings"
+      },
+      {
+        "type": "select",
+        "id": "order_mobile",
+        "label": "Order - Mobile",
+        "options": [
+          {
+            "value": "text-top",
+            "label": "Text Top"
+          },
+          {
+            "value": "text-bottom",
+            "label": "Text Bottom"
+          }
+        ],
+        "default": "text-top"
+      },
+      {
+        "type": "select",
+        "id": "order_desktop",
+        "label": "Order - Desktop",
+        "options": [
+          {
+            "value": "text-left",
+            "label": "Text Left"
+          },
+          {
+            "value": "text-right",
+            "label": "Text Right"
+          }
+        ],
+        "default": "text-left"
+      },
+      {
+        "type": "header",
+        "content": "Layout Settings"
+      },
+      {
+        "type": "select",
+        "id": "container_width",
+        "label": "Container Width",
+        "options": [
+          {
+            "value": "",
+            "label": "Contain"
+          },
+          {
+            "value": "full",
+            "label": "Full"
+          }
+        ],
+        "default": ""
+      },
+      {
+        "type": "select",
+        "id": "gutter_size_mobile",
+        "label": "Gutter Size - Mobile",
+        "options": [
+          {
+            "value": "gutter-none",
+            "label": "None"
+          },
+          {
+            "value": "gutter-small",
+            "label": "Small"
+          },
+          {
+            "value": "gutter-medium",
+            "label": "Medium"
+          },
+          {
+            "value": "gutter-large",
+            "label": "Large"
+          }
+        ],
+        "default": "gutter-none",
+        "info": "Gutter size values can be adjusted via Theme Settings > Gutter Sizes"
+      },
+      {
+        "type": "select",
+        "id": "gutter_size_desktop",
+        "label": "Gutter Size - Desktop",
+        "options": [
+          {
+            "value": "gutter-none--desktop",
+            "label": "None"
+          },
+          {
+            "value": "gutter-small--desktop",
+            "label": "Small"
+          },
+          {
+            "value": "gutter-medium--desktop",
+            "label": "Medium"
+          },
+          {
+            "value": "gutter-large--desktop",
+            "label": "Large"
+          }
+        ],
+        "default": "gutter-none--desktop",
+        "info": "Gutter size values can be adjusted via Theme Settings > Gutter Sizes"
+      },
+      {
+        "type": "select",
+        "id": "text_alignment",
+        "label": "Text Alignment",
+        "options": [
+          {
+            "value": "text-left",
+            "label": "Left"
+          },
+          {
+            "value": "text-center",
+            "label": "Center"
+          },
+          {
+            "value": "text-right",
+            "label": "Right"
+          }
+        ],
+        "default": "text-left"
+      },
+      {
+        "type": "header",
+        "content": "Spacing Settings"
+      },
+      {
+        "type": "number",
+        "id": "top_spacing_mobile",
+        "label": "Top Spacing - Mobile",
+        "default": 25,
+        "info": "in pixels"
+      },
+      {
+        "type": "number",
+        "id": "bottom_spacing_mobile",
+        "label": "Bottom Spacing - Mobile",
+        "default": 25,
+        "info": "in pixels"
+      },
+      {
+        "type": "number",
+        "id": "top_spacing_desktop",
+        "label": "Top Spacing - Desktop",
+        "default": 50,
+        "info": "in pixels"
+      },
+      {
+        "type": "number",
+        "id": "bottom_spacing_desktop",
+        "label": "Bottom Spacing - Desktop",
+        "default": 50,
+        "info": "in pixels"
+      },
+      {
+        "type": "header",
+        "content": "Color Settings"
+      },
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "default": "scheme_1",
+        "label": "Color Scheme"
+      },
+      {
+        "type": "header",
+        "content": "Background Settings"
+      },
+      {
+        "type": "image_picker",
+        "id": "background_image",
+        "label": "Background Image"
+      },
+      {
+        "type": "color_background",
+        "id": "background_color",
+        "label": "Background",
+        "info": "This will override the background value on Color Scheme settings."
+      },
+      {
+        "type": "header",
+        "content": "Section Settings"
+      },
+      {
+        "type": "text",
+        "id": "section_id",
+        "label": "Section ID"
+      },
+      {
+        "type": "text",
+        "id": "section_class",
+        "label": "Section Class"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "name": "Heading",
+        "settings": [
+          {
+            "type": "inline_richtext",
+            "id": "text",
+            "default": "Heading",
+            "label": "Text"
+          },
+          {
+            "type": "select",
+            "id": "style",
+            "label": "Style",
+            "options": [
+              {
+                "value": "h1",
+                "label": "H1"
+              },
+              {
+                "value": "h2",
+                "label": "H2"
+              },
+              {
+                "value": "h3",
+                "label": "H3"
+              },
+              {
+                "value": "h4",
+                "label": "H4"
+              },
+              {
+                "value": "h5",
+                "label": "H5"
+              },
+              {
+                "value": "h6",
+                "label": "H6"
+              }
+            ],
+            "default": "h1"
+          },
+          {
+            "type": "select",
+            "id": "tag",
+            "label": "Tag",
+            "options": [
+              {
+                "value": "h2",
+                "label": "H2"
+              },
+              {
+                "value": "h3",
+                "label": "H3"
+              },
+              {
+                "value": "h4",
+                "label": "H4"
+              },
+              {
+                "value": "h5",
+                "label": "H5"
+              },
+              {
+                "value": "h6",
+                "label": "H6"
+              }
+            ],
+            "default": "h2",
+            "info": "This will be the HTML Tag to use for this heading. Default: <h2></h2>"
+          },
+          {
+            "type": "number",
+            "id": "max_width",
+            "label": "Max Width",
+            "info": "in pixels"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "name": "Text",
+        "settings": [
+          {
+            "type": "richtext",
+            "id": "text",
+            "label": "Text",
+            "default": "<p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Voluptatum ratione libero quos ullam beatae fugiat id asperiores suscipit aperiam dolore?</p>"
+          },
+          {
+            "type": "select",
+            "id": "style",
+            "label": "Style",
+            "options": [
+              {
+                "value": "xsmall",
+                "label": "xSmall"
+              },
+              {
+                "value": "small",
+                "label": "Small"
+              },
+              {
+                "value": "",
+                "label": "Regular"
+              },
+              {
+                "value": "large",
+                "label": "Large"
+              },
+              {
+                "value": "xlarge",
+                "label": "xLarge"
+              }
+            ],
+            "default": ""
+          },
+          {
+            "type": "number",
+            "id": "max_width",
+            "label": "Max Width",
+            "info": "in pixels"
+          }
+        ]
+      },
+      {
+        "type": "button",
+        "name": "Button",
+        "settings": [
+          {
+            "type": "text",
+            "id": "label",
+            "label": "Label",
+            "default": "Button Label"
+          },
+          {
+            "type": "url",
+            "id": "url",
+            "label": "URL"
+          },
+          {
+            "type": "select",
+            "id": "type",
+            "label": "Type",
+            "options": [
+              {
+                "value": "primary",
+                "label": "Primary"
+              },
+              {
+                "value": "secondary",
+                "label": "Secondary"
+              },
+              {
+                "value": "tertiary",
+                "label": "Tertiary"
+              },
+              {
+                "value": "underline",
+                "label": "Underlined"
+              }
+            ],
+            "default": "primary"
+          },
+          {
+            "type": "select",
+            "id": "size",
+            "label": "Size",
+            "options": [
+              {
+                "value": "small",
+                "label": "Small"
+              },
+              {
+                "value": "medium",
+                "label": "Medium"
+              },
+              {
+                "value": "large",
+                "label": "Large"
+              }
+            ],
+            "default": "medium"
+          }
+        ]
+      },
+      {
+        "type": "contact",
+        "name": "Contact",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading",
+            "default": "Lorem, ipsum."
+          },
+          {
+            "type": "text",
+            "id": "email",
+            "label": "Email",
+            "info": "abcd@xyz.com"
+          },
+          {
+            "type": "checkbox",
+            "id": "show_social_links",
+            "label": "Show Social Links?",
+            "default": false
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Image/Text Section",
+        "blocks": [
+          { 
+            "type": "heading"
+          },
+          { 
+            "type": "text"
+          },
+          { 
+            "type": "button"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

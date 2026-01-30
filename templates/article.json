@@ -1,0 +1,155 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "container_width": "",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 25,
+        "bottom_spacing_mobile": 25,
+        "top_spacing_desktop": 50,
+        "bottom_spacing_desktop": 50,
+        "color_scheme": "",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "mata_article_hero_R4X3hy": {
+      "type": "mata__article-hero",
+      "blocks": {
+        "image_TB3dxU": {
+          "type": "image",
+          "settings": {
+            "article": "",
+            "image": "{{ article.image }}",
+            "title": "{{ article.title }}"
+          }
+        },
+        "youtube_embed_89XBfb": {
+          "type": "youtube_embed",
+          "settings": {
+            "embed_code": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_TB3dxU",
+        "youtube_embed_89XBfb"
+      ],
+      "settings": {
+        "container_width": "full",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 0,
+        "bottom_spacing_mobile": 0,
+        "top_spacing_desktop": 0,
+        "bottom_spacing_desktop": 0,
+        "color_scheme": "",
+        "background_color": "#1d1a1e",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "mata_article_content_cChXNm": {
+      "type": "mata__article-content",
+      "blocks": {
+        "heading_RhqgYi": {
+          "type": "heading",
+          "settings": {
+            "text": "[short-description]",
+            "style": "h2",
+            "tag": "h3"
+          }
+        },
+        "text_bLDgKx": {
+          "type": "text",
+          "settings": {
+            "text": "<p>[description]<\/p>",
+            "style": "large"
+          }
+        },
+        "sub_info_fQHF9V": {
+          "type": "sub_info",
+          "settings": {
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_RhqgYi",
+        "text_bLDgKx",
+        "sub_info_fQHF9V"
+      ],
+      "settings": {
+        "container_width": "full",
+        "gutter_size_mobile": "gutter-medium",
+        "gutter_size_desktop": "gutter-large--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 24,
+        "bottom_spacing_mobile": 80,
+        "top_spacing_desktop": 30,
+        "bottom_spacing_desktop": 80,
+        "color_scheme": "scheme-3",
+        "background_color": "#fff",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "mata_article_media_rLWMQk": {
+      "type": "mata__article-media",
+      "blocks": {
+        "image_XNBrHk": {
+          "type": "image",
+          "settings": {
+            "image": "",
+            "width": "full"
+          }
+        },
+        "image_ee3GCd": {
+          "type": "image",
+          "settings": {
+            "image": "",
+            "width": "half"
+          }
+        },
+        "image_Vc4adt": {
+          "type": "image",
+          "settings": {
+            "image": "",
+            "width": "half"
+          }
+        }
+      },
+      "block_order": [
+        "image_XNBrHk",
+        "image_ee3GCd",
+        "image_Vc4adt"
+      ],
+      "settings": {
+        "container_width": "full",
+        "gutter_size_mobile": "gutter-small",
+        "gutter_size_desktop": "gutter-medium--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 8,
+        "bottom_spacing_mobile": 8,
+        "top_spacing_desktop": 16,
+        "bottom_spacing_desktop": 16,
+        "color_scheme": "scheme-3",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mata_article_hero_R4X3hy",
+    "mata_article_content_cChXNm",
+    "mata_article_media_rLWMQk"
+  ]
+}

@@ -1,0 +1,19 @@
+<script src="{{ 'jquery.min.js' | asset_url }}"></script>
+<script src="{{ 'foundation.min.js' | asset_url }}"></script>
+<script src="{{ 'quicklink.min.js' | asset_url }}"></script>
+<script src="{{ 'flickity.pkgd.min.js' | asset_url }}"></script>
+
+<script>
+  function runOnReadyFunctions() {
+    $.each( window.priorityFunctions, (i,e) => {
+      e();
+    } );
+    $.each( window.onReadyFunctions, (i,e) => {
+      e();
+    } );
+  }
+  jQuery( () => {
+    runOnReadyFunctions();
+    $(document).on( "shopify:section:load", runOnReadyFunctions )
+  } );
+</script>

@@ -1,0 +1,35 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-login",
+      "disabled": true,
+      "settings": {
+        "enable_shop_login_button": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "mata_login_form_pFNxMA": {
+      "type": "mata__login-form",
+      "settings": {
+        "enable_shop_login_button": false,
+        "container_width": "",
+        "gutter_size_mobile": "gutter-small",
+        "gutter_size_desktop": "gutter-medium--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 40,
+        "bottom_spacing_mobile": 40,
+        "top_spacing_desktop": 64,
+        "bottom_spacing_desktop": 64,
+        "color_scheme": "scheme-3",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mata_login_form_pFNxMA"
+  ]
+}

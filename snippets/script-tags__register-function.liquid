@@ -1,0 +1,10 @@
+<script>
+  window.priorityFunctions = [];
+  window.onReadyFunctions = [];
+  function onReady(func, prio) {
+    if( prio )
+      window.priorityFunctions.push(func)
+    else
+      window.onReadyFunctions.push(func)
+  }
+</script>

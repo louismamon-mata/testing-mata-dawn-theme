@@ -1,0 +1,47 @@
+{% if block.settings.menu %}
+  {% assign components_spacing_mobile = section.settings.components_spacing_mobile | default: "0" | append: "px" %}
+  {% assign components_spacing_desktop = section.settings.components_spacing_desktop | default: "0" | append: "px" %}
+  <nav class="footer__menu"
+    style="
+      --width-mobile: calc( {{ block.settings.width_mobile }}% - {{ components_spacing_mobile }} );
+      --width-desktop: calc( {{ block.settings.width_desktop }}% - {{ components_spacing_desktop }} );
+    ">
+    <ul>
+      {% for link in block.settings.menu.links %}
+        <li>
+          <a href="{{ link.url }}"
+            aria-label="{{ link.title }}"
+            title="{{ link.title }}">
+            {{ link.title }}
+          </a>
+          {% if link.links != blank %}
+            <ul class="first-level-sub-menu">
+              {% for link in link.links %}
+                <li>
+                  <a href="{{ link.url }}"
+                    aria-label="{{ link.title }}"
+                    title="{{ link.title }}">
+                    {{ link.title }}
+                  </a>
+                  {% if link.links != blank %}
+                    <ul class="second-level-sub-menu">
+                      {% for link in link.links %}
+                        <li>
+                          <a href="{{ link.url }}"
+                            aria-label="{{ link.title }}"
+                            title="{{ link.title }}">
+                            {{ link.title }}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {% endif %}
+                </li>
+              {%- endfor -%}
+            </ul>
+          {% endif %}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+{% endif %}

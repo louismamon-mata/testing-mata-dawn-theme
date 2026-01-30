@@ -1,0 +1,83 @@
+{%- assign url = block.settings.url -%}
+{%- assign label = block.settings.label -%}
+{%- assign type = block.settings.type -%}
+{%- assign size = block.settings.size -%}
+
+{%- assign url = url | default: "#" -%}
+{%- if label != blank -%}
+  <a href="{{- url-}}" 
+    class="button {{ type }} {{ size }}"
+    title="{{- label -}}"
+    aria-label="{{ label }}">
+    <span>{{- label -}}</span>
+  </a>
+{%- endif -%}
+
+{%- schema -%}
+  {
+    "name": "Button",
+    "class": "button__wrapper",
+    "settings": [
+      {
+        "type": "text",
+        "id": "label",
+        "label": "Label",
+        "default": "Button Label"
+      },
+      {
+        "type": "url",
+        "id": "url",
+        "label": "URL"
+      },
+      {
+        "type": "select",
+        "id": "type",
+        "label": "Type",
+        "options": [
+          {
+            "value": "primary",
+            "label": "Primary"
+          },
+          {
+            "value": "secondary",
+            "label": "Secondary"
+          },
+          {
+            "value": "tertiary",
+            "label": "Tertiary"
+          },
+          {
+            "value": "underline",
+            "label": "Underlined"
+          }
+        ],
+        "default": "primary"
+      },
+      {
+        "type": "select",
+        "id": "size",
+        "label": "Size",
+        "options": [
+          {
+            "value": "small",
+            "label": "Small"
+          },
+          {
+            "value": "medium",
+            "label": "Medium"
+          },
+          {
+            "value": "large",
+            "label": "Large"
+          }
+        ],
+        "default": "medium"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Button"
+      }
+    ]
+  }
+{%- endschema -%}

@@ -1,0 +1,39 @@
+{%- comment -%}
+    Attribute
+    - image
+    - widths
+    - width
+    - alt
+    - class
+{%- endcomment -%}
+{% assign alt = alt | default: image.alt %}
+{% assign widths = widths | default: "144,192,240,300,360,420,480,600,720,900,1080,1260,1440,1800,2160" %}
+{% assign widths = widths | replace: " ", "" | split: "," %}
+{% assign src = image | image_url %}
+{% assign srcset = "" %}
+{% assign image_width = image.width | times: 1.00 %}
+{% assign image_height = image.height | times: 1.00 %}
+{% assign aspect_ratio = image_width | divided_by: image_height %}
+{% assign height = width | divided_by: aspect_ratio %}
+{%- assign class = class | append: " lozad" -%}
+
+{% for width_inner in widths %}
+    {% assign condition1 = width_inner | times: 1 %}
+    {% assign condition2 = width | times: 1 %}
+    {% assign width_inner_2x = width_inner | times: 2 %}
+    {% if condition1 <= condition2 %}
+        {% assign srcset = srcset | append: src | append: "&width=" | append: width_inner_2x | append: " " | append: width_inner | append: "w" %}
+        {% unless forloop.last %}
+            {% assign srcset = srcset | append: "," %}
+        {% endunless %}
+    {% endif %}
+{%- endfor -%}
+
+{% if image != blank %}
+    {%- capture svg_code -%}{{- 'image' | placeholder_svg_tag -}}{%- endcapture -%}
+    {% assign placeholder_src = image | image_url: width: 50 %}
+    <img src="{{ placeholder_src }}" class="{{ class }}" src="{{ src }}" height="{{ height }}" width="{{ width }}" srcset="{{ srcset }}" alt="{{ alt }}" loading="lazy">
+{% else %}
+    {%- capture svg_code -%}{{- 'image' | placeholder_svg_tag -}}{%- endcapture -%}
+    {% render 'component__svg-encoder', svg_code: svg_code, alt: "placeholder image" %}
+{% endif %}

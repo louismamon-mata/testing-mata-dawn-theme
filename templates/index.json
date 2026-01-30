@@ -1,0 +1,229 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "container_width": "",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 25,
+        "bottom_spacing_mobile": 25,
+        "top_spacing_desktop": 50,
+        "bottom_spacing_desktop": 50,
+        "color_scheme": "",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "style_guide_hDVbrT": {
+      "type": "mata__style-guide",
+      "disabled": true,
+      "settings": {
+        "container_width": "",
+        "gutter_size_mobile": "gutter-small",
+        "gutter_size_desktop": "gutter-small--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 25,
+        "bottom_spacing_mobile": 25,
+        "top_spacing_desktop": 50,
+        "bottom_spacing_desktop": 50,
+        "color_scheme": "scheme-2",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "mata_hero_section_EPQN4X": {
+      "type": "mata__hero-section",
+      "blocks": {
+        "heading_fFeNaK": {
+          "type": "heading",
+          "settings": {
+            "text": "NEW RELEASE: Type 7 Grillbadge in White",
+            "style": "h2",
+            "tag": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_fFeNaK"
+      ],
+      "settings": {
+        "container_width": "full",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-center",
+        "top_spacing_mobile": 25,
+        "bottom_spacing_mobile": 25,
+        "top_spacing_desktop": 50,
+        "bottom_spacing_desktop": 50,
+        "color_scheme": "",
+        "background_image": "shopify:\/\/shop_images\/Badge2.0-9466_1804d64f-7778-4bba-9c23-beac590996d6.jpg",
+        "background_color": "",
+        "make_hero_clickable": true,
+        "hero_url": "shopify:\/\/collections\/shop-all",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "mata_scrolling_texts_PAR8ci": {
+      "type": "mata__scrolling-texts",
+      "blocks": {
+        "scrolling_text_Bdkpng": {
+          "type": "scrolling_text",
+          "settings": {
+            "text": "The daily magazine for those who are driven. Powered by Porsche."
+          }
+        }
+      },
+      "block_order": [
+        "scrolling_text_Bdkpng"
+      ],
+      "settings": {
+        "container_width": "full",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 17,
+        "bottom_spacing_mobile": 17,
+        "top_spacing_desktop": 17,
+        "bottom_spacing_desktop": 17,
+        "color_scheme": "scheme-3",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "mata_type7_home_cta_section_h8j43Y": {
+      "type": "mata-type7__home-cta-section",
+      "blocks": {
+        "cta_k9cQQn": {
+          "type": "cta",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/riley.jpg",
+            "title": "Riley Harper",
+            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "cta_position": "left"
+          }
+        },
+        "cta_qKJP67": {
+          "type": "cta",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/conifer.jpg",
+            "title": "Ornamental Conifer",
+            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "cta_position": "left"
+          }
+        },
+        "cta_NcnMJD": {
+          "type": "cta",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/MAX_COVER.jpg",
+            "title": "Max Hazan",
+            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "cta_position": "left"
+          }
+        },
+        "cta_NcftPY": {
+          "type": "cta",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/CarbyBTS_001.jpg",
+            "title": "Carby Tuckwell",
+            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "cta_position": "left"
+          }
+        },
+        "cta_UP9H7J": {
+          "type": "cta",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/sleeper.jpg",
+            "title": "Sleepers Speed Shop",
+            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "cta_position": "left"
+          }
+        },
+        "cta_J4AMtE": {
+          "type": "cta",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/TOKYOBUILD_HEADER.jpg",
+            "title": "TOKYOBUILD",
+            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "cta_position": "right"
+          }
+        },
+        "cta_xAR9ma": {
+          "type": "cta",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/KYOKO_COVER.jpg",
+            "title": "Turbo Kyoko",
+            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "cta_position": "right"
+          }
+        },
+        "cta_RDHg4J": {
+          "type": "cta",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/014A4533_EDIT001.jpg",
+            "title": "Hitotzuki",
+            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "cta_position": "right"
+          }
+        },
+        "cta_qCeCRG": {
+          "type": "cta",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/parker.jpg",
+            "title": "TJ Parker",
+            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "cta_position": "right"
+          }
+        },
+        "cta_PmV4cb": {
+          "type": "cta",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/nakamura.jpg",
+            "title": "Hiroki Nakamura",
+            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "cta_position": "right"
+          }
+        }
+      },
+      "block_order": [
+        "cta_k9cQQn",
+        "cta_qKJP67",
+        "cta_NcnMJD",
+        "cta_NcftPY",
+        "cta_UP9H7J",
+        "cta_J4AMtE",
+        "cta_xAR9ma",
+        "cta_RDHg4J",
+        "cta_qCeCRG",
+        "cta_PmV4cb"
+      ],
+      "settings": {
+        "container_width": "full",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 0,
+        "bottom_spacing_mobile": 0,
+        "top_spacing_desktop": 0,
+        "bottom_spacing_desktop": 0,
+        "color_scheme": "",
+        "background_color": "#000",
+        "section_id": "",
+        "section_class": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "style_guide_hDVbrT",
+    "mata_hero_section_EPQN4X",
+    "mata_scrolling_texts_PAR8ci",
+    "mata_type7_home_cta_section_h8j43Y"
+  ]
+}

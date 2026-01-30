@@ -1,0 +1,203 @@
+$global-font-size: 16px;
+
+$body-background-color: var(--body-background-color);
+$overlay-color: var(--overlay-color);
+
+/* Accent Colors */
+$black: var(--color-black);
+$white: var(--color-white);
+$accent-color: var(--accent-color-1);
+$accent-color-1: var(--accent-color-1);
+$accent-color-2: var(--accent-color-2);
+$accent-color-3: var(--accent-color-3);
+$accent-color-4: var(--accent-color-4);
+$accent-color-5: var(--accent-color-5);
+$accent-color-6: var(--accent-color-6);
+$color-accent: var(--accent-color-1);
+$color-accent-1: var(--accent-color-1);
+$color-accent-2: var(--accent-color-2);
+$color-accent-3: var(--accent-color-3);
+$color-accent-4: var(--accent-color-4);
+$color-accent-5: var(--accent-color-5);
+$color-accent-6: var(--accent-color-6);
+
+/* Heading 1 Settings */
+$h1-font-family: var(--h1-font-family);
+$h1-text-transform: var(--h1-text-transform);
+
+$h1-font-size-mobile: var(--h1-font-size-mobile);
+$h1-line-height-mobile: var(--h1-line-height-mobile);
+$h1-letter-spacing-mobile: var(--h1-letter-spacing-mobile);
+$h1-font-weight-mobile: var(--h1-font-weight-mobile);
+
+$h1-font-size-desktop: var(--h1-font-size-desktop);
+$h1-line-height-desktop: var(--h1-line-height-desktop);
+$h1-letter-spacing-desktop: var(--h1-letter-spacing-desktop);
+$h1-font-weight-desktop: var(--h1-font-weight-desktop);
+
+/* Heading 2 Settings */
+$h2-font-family: var(--h2-font-family);
+$h2-text-transform: var(--h2-text-transform);
+
+$h2-font-size-mobile: var(--h2-font-size-mobile);
+$h2-line-height-mobile: var(--h2-line-height-mobile);
+$h2-letter-spacing-mobile: var(--h2-letter-spacing-mobile);
+$h2-font-weight-mobile: var(--h2-font-weight-mobile);
+
+$h2-font-size-desktop: var(--h2-font-size-desktop);
+$h2-line-height-desktop: var(--h2-line-height-desktop);
+$h2-letter-spacing-desktop: var(--h2-letter-spacing-desktop);
+$h2-font-weight-desktop: var(--h2-font-weight-desktop);
+
+/* Heading 3 Settings */
+$h3-font-family: var(--h3-font-family);
+$h3-text-transform: var(--h3-text-transform);
+
+$h3-font-size-mobile: var(--h3-font-size-mobile);
+$h3-line-height-mobile: var(--h3-line-height-mobile);
+$h3-letter-spacing-mobile: var(--h3-letter-spacing-mobile);
+$h3-font-weight-mobile: var(--h3-font-weight-mobile);
+
+$h3-font-size-desktop: var(--h3-font-size-desktop);
+$h3-line-height-desktop: var(--h3-line-height-desktop);
+$h3-letter-spacing-desktop: var(--h3-letter-spacing-desktop);
+$h3-font-weight-desktop: var(--h3-font-weight-desktop);
+
+/* Heading 4 Settings */
+$h4-font-family: var(--h4-font-family);
+$h4-text-transform: var(--h4-text-transform);
+
+$h4-font-size-mobile: var(--h4-font-size-mobile);
+$h4-line-height-mobile: var(--h4-line-height-mobile);
+$h4-letter-spacing-mobile: var(--h4-letter-spacing-mobile);
+$h4-font-weight-mobile: var(--h4-font-weight-mobile);
+
+$h4-font-size-desktop: var(--h4-font-size-desktop);
+$h4-line-height-desktop: var(--h4-line-height-desktop);
+$h4-letter-spacing-desktop: var(--h4-letter-spacing-desktop);
+$h4-font-weight-desktop: var(--h4-font-weight-desktop);
+
+/* Heading 5 Settings */
+$h5-font-family: var(--h5-font-family);
+$h5-text-transform: var(--h5-text-transform);
+
+$h5-font-size-mobile: var(--h5-font-size-mobile);
+$h5-line-height-mobile: var(--h5-line-height-mobile);
+$h5-letter-spacing-mobile: var(--h5-letter-spacing-mobile);
+$h5-font-weight-mobile: var(--h5-font-weight-mobile);
+
+$h5-font-size-desktop: var(--h5-font-size-desktop);
+$h5-line-height-desktop: var(--h5-line-height-desktop);
+$h5-letter-spacing-desktop: var(--h5-letter-spacing-desktop);
+$h5-font-weight-desktop: var(--h5-font-weight-desktop);
+
+/* Heading 6 Settings */
+$h6-font-family: var(--h6-font-family);
+$h6-text-transform: var(--h6-text-transform);
+
+$h6-font-size-mobile: var(--h6-font-size-mobile);
+$h6-line-height-mobile: var(--h6-line-height-mobile);
+$h6-letter-spacing-mobile: var(--h6-letter-spacing-mobile);
+$h6-font-weight-mobile: var(--h6-font-weight-mobile);
+
+$h6-font-size-desktop: var(--h6-font-size-desktop);
+$h6-line-height-desktop: var(--h6-line-height-desktop);
+$h6-letter-spacing-desktop: var(--h6-letter-spacing-desktop);
+$h6-font-weight-desktop: var(--h6-font-weight-desktop);
+
+
+/* Paragraph Settings */
+$paragraph-font-family: var(--paragraph-font-family);
+$paragraph-font-weight: var(--paragraph-font-weight);
+$paragraph-xsmall-font-size-mobile: var(--paragraph-xsmall-font-size-mobile);
+$paragraph-small-font-size-mobile: var(--paragraph-small-font-size-mobile);
+$paragraph-regular-font-size-mobile: var(--paragraph-regular-font-size-mobile);
+$paragraph-large-font-size-mobile: var(--paragraph-large-font-size-mobile);
+$paragraph-xlarge-font-size-mobile: var(--paragraph-xlarge-font-size-mobile);
+
+$paragraph-xsmall-font-size-desktop: var(--paragraph-xsmall-font-size-desktop);
+$paragraph-small-font-size-desktop: var(--paragraph-small-font-size-desktop);
+$paragraph-regular-font-size-desktop: var(--paragraph-regular-font-size-desktop);
+$paragraph-large-font-size-desktop: var(--paragraph-large-font-size-desktop);
+$paragraph-xlarge-font-size-desktop: var(--paragraph-xlarge-font-size-desktop);
+
+/* Header Settings */
+$header-font-family: var(--header-font-family);
+$header-text-transform: var(--header-text-transform);
+
+$header-font-size-mobile: var(--header-font-size-mobile);
+$header-line-height-mobile: var(--header-line-height-mobile);
+$header-letter-spacing-mobile: var(--header-letter-spacing-mobile);
+$header-font-weight-mobile: var(--header-font-weight-mobile);
+
+$header-font-size-desktop: var(--header-font-size-desktop);
+$header-line-height-desktop: var(--header-line-height-desktop);
+$header-letter-spacing-desktop: var(--header-letter-spacing-desktop);
+$header-font-weight-desktop: var(--header-font-weight-desktop);
+
+/* Footer Settings */
+$footer-font-family: var(--footer-font-family);
+$footer-text-transform: var(--footer-text-transform);
+
+$footer-font-size-mobile: var(--footer-font-size-mobile);
+$footer-line-height-mobile: var(--footer-line-height-mobile);
+$footer-letter-spacing-mobile: var(--footer-letter-spacing-mobile);
+$footer-font-weight-mobile: var(--footer-font-weight-mobile);
+
+$footer-font-size-desktop: var(--footer-font-size-desktop);
+$footer-line-height-desktop: var(--footer-line-height-desktop);
+$footer-letter-spacing-desktop: var(--footer-letter-spacing-desktop);
+$footer-font-weight-desktop: var(--footer-font-weight-desktop);
+
+/* Gutter Settings */
+$gutter-small: var(--gutter-small);
+$gutter-medium: var(--gutter-medium);
+$gutter-large: var(--gutter-large);
+
+/* Button Settings */
+$small-button-x-padding-mobile: var(--small-button-x-padding-mobile);
+$small-button-y-padding-mobile: var(--small-button-y-padding-mobile);
+$small-button-x-padding-desktop: var(--small-button-x-padding-desktop);
+$small-button-y-padding-desktop: var(--small-button-y-padding-desktop);
+$small-button-font-size-mobile: var(--small-button-font-size-mobile);
+$small-button-font-size-desktop: var(--small-button-font-size-desktop);
+
+$medium-button-x-padding-mobile: var(--medium-button-x-padding-mobile);
+$medium-button-y-padding-mobile: var(--medium-button-y-padding-mobile);
+$medium-button-x-padding-desktop: var(--medium-button-x-padding-desktop);
+$medium-button-y-padding-desktop: var(--medium-button-y-padding-desktop);
+$medium-button-font-size-mobile: var(--medium-button-font-size-mobile);
+$medium-button-font-size-desktop: var(--medium-button-font-size-desktop);
+
+$large-button-x-padding-mobile: var(--large-button-x-padding-mobile);
+$large-button-y-padding-mobile: var(--large-button-y-padding-mobile);
+$large-button-x-padding-desktop: var(--large-button-x-padding-desktop);
+$large-button-y-padding-desktop: var(--large-button-y-padding-desktop);
+$large-button-font-size-mobile: var(--large-button-font-size-mobile);
+$large-button-font-size-desktop: var(--large-button-font-size-desktop);
+
+$primary-button-font-family: var(--primary-button-font-family);
+$primary-button-border-width: var(--primary-button-border-width);
+$primary-button-border-radius: var(--primary-button-border-radius);
+
+$secondary-button-font-family: var(--secondary-button-font-family);
+$secondary-button-border-width: var(--secondary-button-border-width);
+$secondary-button-border-radius: var(--secondary-button-border-radius);
+
+$tertiary-button-font-family: var(--tertiary-button-font-family);
+$tertiary-button-border-width: var(--tertiary-button-border-width);
+$tertiary-button-border-radius: var(--tertiary-button-border-radius);
+
+$custom-font-name-1: var(--custom-font-name-1);
+$custom-font-name-2: var(--custom-font-name-2);
+$custom-font-name-3: var(--custom-font-name-3);
+$custom-font-name-4: var(--custom-font-name-4);
+
+$sharp_ease: cubic-bezier(0.83, 0, 0.17, 1);
+$smooth_ease: cubic-bezier(0.5,0,0,1);
+
+$global-transition: all 0.3s $smooth_ease;
+$global-transition-sharp: all 0.2s $sharp_ease;
+$global-transition-slow: all 0.8s $smooth_ease;
+
+$header-height: 0;

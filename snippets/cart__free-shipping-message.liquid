@@ -1,0 +1,36 @@
+<div class="offcanvas-cart__free-shipping-message"
+  rv-hide="cart.total_price | is_free_shipping">
+  {%- capture amount_element -%}
+    <span 
+      rv-text="cart.total_price | free_shipping_amount"></span>
+  {%- endcapture -%}
+  {{ section.settings.free_shipping_message
+    | replace: "[amount]", amount_element }}
+</div>
+<div class="offcanvas-cart__free-shipping-message complete"
+  rv-show="cart.total_price | is_free_shipping">
+  {{ section.settings.free_shipping_complete_message }}
+</div>
+
+<script>
+onReady( () => {
+  /**
+  * Free Shipping Message
+  */
+  rivets.formatters.is_free_shipping = function( cartPrice ) {
+    const cp = cartPrice;
+    const mp = {{section.settings.free_shipping_amount | times: 100}}*Shopify.currency.rate;
+    return cp >= mp;
+  }
+
+  rivets.formatters.free_shipping_amount = function( cartPrice ) {
+    const cp = cartPrice;
+    const mp = {{section.settings.free_shipping_amount | times: 100}}*Shopify.currency.rate;
+    let amount = rivets.formatters.money(parseFloat(mp) - cp);
+    if(amount.toString().includes("<span class='money'>") ) {
+      amount = amount.replace("<span class='money'>",'').replace("</span>",'');
+    }
+    return amount;
+  }
+}, true );
+</script>

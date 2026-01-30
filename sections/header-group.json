@@ -1,0 +1,63 @@
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement_bar_JDeNjF": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement_nNhF6x": {
+          "type": "announcement",
+          "settings": {
+            "announcement_bar_text": "Free shipping on all orders over $150",
+            "announcement_bar_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "announcement_nNhF6x"
+      ],
+      "settings": {
+        "announcement_bar_color_scheme": "scheme-1"
+      }
+    },
+    "header_aq6WnD": {
+      "type": "header",
+      "blocks": {
+        "menu_NrcKiU": {
+          "type": "menu",
+          "settings": {
+            "menu": "mata-main-nav",
+            "visibility": "show-for-large",
+            "position": "right"
+          }
+        }
+      },
+      "block_order": [
+        "menu_NrcKiU"
+      ],
+      "settings": {
+        "layout_mobile": "logo-center",
+        "layout_desktop": "logo-left",
+        "logo": "shopify:\/\/shop_images\/logo.svg",
+        "logo_sticky": "shopify:\/\/shop_images\/logo.svg",
+        "show_cart": true,
+        "show_search": false,
+        "show_hamburger": true,
+        "show_account": true,
+        "show_currency_switcher": true,
+        "hamburger_visibility": "hide-for-large",
+        "height": 60,
+        "height_sticky": 60,
+        "gutter_mobile": 12,
+        "gutter_desktop": 12,
+        "color_scheme": "scheme-3",
+        "color_scheme_sticky": "scheme-3",
+        "appear_on": ""
+      }
+    }
+  },
+  "order": [
+    "announcement_bar_JDeNjF",
+    "header_aq6WnD"
+  ]
+}

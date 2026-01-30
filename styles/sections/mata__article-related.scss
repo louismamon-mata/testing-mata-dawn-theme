@@ -1,0 +1,66 @@
+@import './styles/utils/util';
+@import './styles/utils/variables';
+@import './styles/tools/mixin';
+
+.mata__article-related {
+  .section-blocks {
+    @include breakpoint(large up) {
+      margin-bottom: 40px !important;
+    }
+  }
+  .section-heading {
+    @include breakpoint(small only) {
+      max-width: 240px;
+    }
+  }
+  .section-blocks__inner {
+    position: relative;
+
+    .carousel-prev-next {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      gap: 20px;
+      .carousel-button {
+        &-next {
+          svg {
+            transform: rotate(-180deg);
+          }
+        }
+      }
+    }
+  }
+  .related-articles {
+    margin-left: -12px;
+    @include breakpoint(large up) {
+      margin-left: -24px;
+    }
+    .related-article {
+      width: 85%;
+      padding-left: 12px;
+      padding-right: 12px;
+      @include breakpoint(large up){
+        width: 25%;
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+      .article-card {
+        &__title {
+          font-size: 20px;
+          line-height: 26px;
+          text-transform: uppercase;
+          letter-spacing: 0;
+          @include breakpoint(large up){
+            font-size: 24px;
+            line-height: 32px;
+          }
+        }
+        &__description {
+          display: none;
+        }
+      }
+    }
+  }
+}

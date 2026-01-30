@@ -1,0 +1,143 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading_8Fpr6H": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ page.title }}",
+            "style": "h2",
+            "tag": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_8Fpr6H"
+      ],
+      "disabled": true,
+      "settings": {
+        "container_width": "",
+        "gutter_size_mobile": "gutter-small",
+        "gutter_size_desktop": "gutter-medium--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 120,
+        "bottom_spacing_mobile": 120,
+        "top_spacing_desktop": 120,
+        "bottom_spacing_desktop": 120,
+        "color_scheme": "scheme-3",
+        "background_color": "#ffffff",
+        "section_id": "",
+        "section_class": ""
+      }
+    },
+    "mata_custom_logo_grid_background_dBHNWM": {
+      "type": "mata-custom__logo-grid-background",
+      "blocks": {
+        "section_blocks_9KwfVe": {
+          "type": "_section-blocks",
+          "settings": {
+            "text_alignment": ""
+          },
+          "blocks": {
+            "section_blocks_heading_r8pWLf": {
+              "type": "_section-blocks__heading",
+              "settings": {
+                "text": "Heading",
+                "style": "h1",
+                "tag": "h2",
+                "margin_bottom_mobile": 15,
+                "margin_bottom_desktop": 30
+              },
+              "blocks": {}
+            },
+            "section_blocks_button_set_JG4D9T": {
+              "type": "_section-blocks__button-set",
+              "name": "Button Set",
+              "settings": {
+                "button_spacing_mobile": 15,
+                "button_spacing_desktop": 30,
+                "margin_bottom_mobile": 15,
+                "margin_bottom_desktop": 30
+              },
+              "blocks": {
+                "section_blocks_button_jzngyz": {
+                  "type": "_section-blocks__button",
+                  "name": "Button",
+                  "settings": {
+                    "label": "Button Label",
+                    "url": "",
+                    "type": "secondary",
+                    "size": "medium"
+                  },
+                  "blocks": {}
+                },
+                "section_blocks_button_MbBNWm": {
+                  "type": "_section-blocks__button",
+                  "name": "Button",
+                  "settings": {
+                    "label": "Button Label",
+                    "url": "",
+                    "type": "secondary",
+                    "size": "medium"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "section_blocks_button_jzngyz",
+                "section_blocks_button_MbBNWm"
+              ]
+            },
+            "section_blocks_text_PQnNKi": {
+              "type": "_section-blocks__text",
+              "settings": {
+                "text": "<p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Voluptatum ratione libero quos ullam beatae fugiat id asperiores suscipit aperiam dolore?</p>",
+                "style": "",
+                "margin_bottom_mobile": 12,
+                "margin_bottom_desktop": 18
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "section_blocks_heading_r8pWLf",
+            "section_blocks_button_set_JG4D9T",
+            "section_blocks_text_PQnNKi"
+          ]
+        }
+      },
+      "block_order": [
+        "section_blocks_9KwfVe"
+      ],
+      "name": "Custom Section",
+      "settings": {
+        "container_width": "",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-center",
+        "top_spacing_mobile": 25,
+        "bottom_spacing_mobile": 25,
+        "top_spacing_desktop": 50,
+        "bottom_spacing_desktop": 50,
+        "color_scheme": "",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mata_custom_logo_grid_background_dBHNWM"
+  ]
+}

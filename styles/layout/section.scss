@@ -1,0 +1,157 @@
+$block-spacing-mobile: rem-calc( 15px );
+$block-spacing-desktop: rem-calc( 20px );
+
+.shopify-section {
+  position: relative;
+  background: var(--section-background);
+  color: var(--section-text);
+
+  main &:first-child {
+    padding-top: var(--first-section-top-spacing);
+  }
+
+  .section-heading,
+  .section-text,
+  .button-set {
+    margin: 0;
+    &:not(:last-child) {
+      margin-bottom: $block-spacing-mobile;
+  
+      @include breakpoint( large up ) {
+        margin-bottom: $block-spacing-desktop;
+      }
+    }
+  }
+
+  .section-heading {
+    color: var(--section-heading);
+  }
+
+  .section-text {
+    color: var(--section-text);
+
+    p {
+      font-size: inherit;
+      line-height: inherit;
+      font-weight: inherit;
+    }
+  }
+
+  a {
+    color: var(--section-links);
+
+    @include hover {
+      color: var(--section-links-hover);
+    }
+  }
+
+  .button {
+    &.primary {
+      background-color: unset;
+      background: var(--section-primary-button-bg);
+      color: var(--section-primary-button-text);
+      border-color: var(--section-primary-button-border);
+
+      @include hover {
+        background: var(--section-primary-button-bg-hover);
+        color: var(--section-primary-button-text-hover);
+        border-color: var(--section-primary-button-border-hover);
+      }
+    }
+    &.secondary {
+      background: var(--section-secondary-button-bg);
+      color: var(--section-secondary-button-text);
+      border-color: var(--section-secondary-button-border);
+
+      @include hover {
+        background: var(--section-secondary-button-bg-hover);
+        color: var(--section-secondary-button-text-hover);
+        border-color: var(--section-secondary-button-border-hover);
+      }
+    }
+    &.tertiary {
+      background-color: unset;
+      background: var(--section-tertiary-button-bg);
+      color: var(--section-tertiary-button-text);
+      border-color: var(--section-tertiary-button-border);
+
+      @include hover {
+        background: var(--section-tertiary-button-bg-hover);
+        color: var(--section-tertiary-button-text-hover);
+        border-color: var(--section-tertiary-button-border-hover);
+      }
+    }
+  }
+
+  &__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.section-blocks {
+  &:has(.section-blocks__inner:empty) {
+    margin: 0;
+  }
+
+  &:not(:last-child) {
+    margin-bottom: rem-calc( 30px );
+
+    @include breakpoint( large up ) {
+      margin-bottom: rem-calc( 60px );
+    }
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+
+    .text-left & {
+      align-items: flex-start;
+    }
+    .text-center & {
+      align-items: center;
+    }
+    .text-right & {
+      align-items: flex-end;
+    }
+  }
+}
+
+.mata-block {
+  &:not(:last-child) {
+    margin-bottom: var(--margin-bottom-mobile);
+
+    @include breakpoint(large up) {
+      margin-bottom: var(--margin-bottom-desktop);
+    }
+  }
+
+  &:empty { display: none; }
+
+  &__wrapper {
+    text-align: var(--section-block-text-align);
+
+    .button-set {
+      justify-content: var(--section-button-justify);
+    }
+  }
+}

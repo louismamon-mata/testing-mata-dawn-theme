@@ -1,0 +1,67 @@
+{%- if block.blocks.size > 0 -%}
+  {%- assign text_alignment = block.settings.text_alignment -%}
+  <style>
+    .mata-block__wrapper#shopify-block-{{ block.id }} {
+      {%- if text_alignment == "text-left" -%}
+        --section-block-text-align: left;
+        --section-button-justify: flex-start;
+      {%- elsif text_alignment == "text-center" -%}
+        --section-block-text-align: center;
+        --section-button-justify: center;
+      {%- elsif text_alignment == "text-right" -%}
+        --section-block-text-align: right;
+        --section-button-justify: flex-end;
+      {%- endif -%}
+    }
+  </style>
+  <div class="section-blocks__inner" data-inview="fade-in">
+    {% content_for "blocks" %}
+  </div>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Section Blocks",
+    "class": "cell small-12 section-blocks mata-block__wrapper",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Text Alignment"
+      },
+      {
+        "type": "select",
+        "id": "text_alignment",
+        "label": "Text Alignment",
+        "options": [
+          {
+            "value": "",
+            "label": "Use section settings"
+          },
+          {
+            "value": "text-left",
+            "label": "Left"
+          },
+          {
+            "value": "text-center",
+            "label": "Center"
+          },
+          {
+            "value": "text-right",
+            "label": "Right"
+          }
+        ],
+        "default": ""
+      },
+    ],
+    "blocks": [
+      { "type": "_section-blocks__heading" },
+      { "type": "_section-blocks__text" },
+      { "type": "_section-blocks__button-set" }
+    ],
+    "presets": [
+      {
+        "name": "Section Blocks"
+      }
+    ]
+  }
+{% endschema %}

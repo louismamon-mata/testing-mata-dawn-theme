@@ -1,0 +1,18 @@
+{% if color != blank %}
+  <style>
+    #shopify-section-{{ id }} .background {
+      background: {{ color }};
+    }
+  </style>
+{% endif %}
+
+{% if image != blank %}
+  <div class="shopify-section__background">
+    {{ image
+      | image_url: width: 2560
+      | image_tag: width: 2560,
+        widths: "420,480,600,720,900,1080,1260,1440,1800,2160, 2560",
+        loading: "lazy",
+        alt: image.alt }}
+  </div>
+{% endif %}

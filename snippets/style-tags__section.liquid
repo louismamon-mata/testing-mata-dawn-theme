@@ -1,0 +1,18 @@
+{% if priority %}
+  {{ asset_file_name | asset_url | stylesheet_tag }}
+{% else %}
+  <script>
+    window.sectionStylesheets = window.sectionStylesheets ?? [];
+    window.sectionStylesheets.push("{{ asset_file_name | asset_url }}");
+  </script>
+{% endif %}
+
+{%- comment -%}For CMS Editor Preview{%- endcomment -%}
+{% if request.design_mode %}
+  {{ asset_file_name | asset_url | stylesheet_tag }}
+{% endif %}
+
+<noscript>
+  {{ asset_file_name | asset_url | stylesheet_tag }}
+</noscript>
+

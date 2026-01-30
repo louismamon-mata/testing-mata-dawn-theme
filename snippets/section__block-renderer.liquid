@@ -1,0 +1,37 @@
+{% case type %}
+
+  {% when "heading" %}
+    {% assign text = settings.text %}
+    {% if template.name == "article" %}
+      {% assign text = settings.text 
+        | replace: "[short-description]", article.metafields.mata_fields.short_description
+        | replace: "[description]", article.content %}
+    {% endif %}
+
+    {% render 'block__heading',
+      text: text,
+      style: settings.style,
+      tag: settings.tag,
+      max_width: settings.max_width  %}
+      
+  {% when "text" %}
+    {% assign text = settings.text %}
+    {% if template.name == "article" %}
+      {% assign text = settings.text 
+        | replace: "[short-description]", article.metafields.mata_fields.short_description
+        | replace: "[description]", article.content %}
+    {% endif %}
+
+    {% render 'block__text',
+      text: text,
+      style: settings.style,
+      max_width: settings.max_width %}
+
+  {% when "button" %}
+    {% render 'block__button',
+      label: settings.label,
+      url: settings.url,
+      type: settings.type,
+      size: settings.size  %}
+
+{% endcase %}

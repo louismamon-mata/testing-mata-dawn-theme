@@ -1,0 +1,14 @@
+{% comment %} {% form 'product', product %}
+{% endform %} {% endcomment %}
+<button class="button primary"
+  data-cart-add="{{ product.selected_or_first_available_variant.id }}"
+  data-open="offCanvasCart"
+  {% unless product.available %}
+    disabled
+  {% endunless %}>
+  {% if product.available %}
+    Add To Cart
+  {% else %}
+    Out Of Stock - Notify Me
+  {% endif %}
+</button>

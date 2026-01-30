@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article--stories",
+      "settings": {
+      }
+    },
+    "mata_article_related_39Lmwd": {
+      "type": "mata__article-related",
+      "blocks": {
+        "heading_9DR38q": {
+          "type": "heading",
+          "settings": {
+            "text": "Related Articles",
+            "style": "h2",
+            "tag": "h2",
+            "show_carousel_arrows": true
+          }
+        },
+        "related_articles_mhct9y": {
+          "type": "related_articles",
+          "settings": {
+            "blog": "stories"
+          }
+        }
+      },
+      "block_order": [
+        "heading_9DR38q",
+        "related_articles_mhct9y"
+      ],
+      "settings": {
+        "container_width": "",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 25,
+        "bottom_spacing_mobile": 25,
+        "top_spacing_desktop": 50,
+        "bottom_spacing_desktop": 50,
+        "color_scheme": "scheme-3",
+        "background_color": "#fff",
+        "section_id": "",
+        "section_class": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mata_article_related_39Lmwd"
+  ]
+}

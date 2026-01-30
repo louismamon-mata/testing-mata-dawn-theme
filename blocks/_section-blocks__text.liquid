@@ -1,0 +1,93 @@
+{%- assign max_width = block.settings.max_width -%}
+{%- assign style = block.settings.style -%}
+{%- assign text = block.settings.text -%}
+
+{%- if max_width != blank -%}
+  {%- capture max_width_style -%}
+    style="max-width: {{- max_width -}}px;"
+  {%- endcapture -%}
+{%- endif -%}
+{%- if text != blank -%}
+  <style>
+    #shopify-block-{{ block.id }} {
+      --margin-bottom-mobile: {{ block.settings.margin_bottom_mobile }}px;
+      --margin-bottom-desktop: {{ block.settings.margin_bottom_desktop }}px;
+    }
+  </style>
+  <div class="section-text {{ style }}"
+    {{- max_width_style -}}>
+    {{ text }}
+  </div>
+{%- endif -%}
+
+{%- schema -%}
+  {
+    "name": "Text",
+    "class": "section-text__wrapper mata-block",
+    "settings": [
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text",
+        "default": "<p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Voluptatum ratione libero quos ullam beatae fugiat id asperiores suscipit aperiam dolore?</p>"
+      },
+      {
+        "type": "select",
+        "id": "style",
+        "label": "Style",
+        "options": [
+          {
+            "value": "xsmall",
+            "label": "xSmall"
+          },
+          {
+            "value": "small",
+            "label": "Small"
+          },
+          {
+            "value": "",
+            "label": "Regular"
+          },
+          {
+            "value": "large",
+            "label": "Large"
+          },
+          {
+            "value": "xlarge",
+            "label": "xLarge"
+          }
+        ],
+        "default": ""
+      },
+      {
+        "type": "number",
+        "id": "max_width",
+        "label": "Max Width",
+        "info": "in pixels"
+      },
+      {
+        "type": "header",
+        "content": "Margin Bottom"
+      },
+      {
+        "type": "number",
+        "id": "margin_bottom_mobile",
+        "label": "Margin Bottom - Mobile",
+        "default": 15,
+        "info": "in pixels"
+      },
+      {
+        "type": "number",
+        "id": "margin_bottom_desktop",
+        "label": "Margin Bottom - Desktop",
+        "default": 30,
+        "info": "in pixels"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Text"
+      }
+    ]
+  }
+{%- endschema -%}

@@ -1,0 +1,43 @@
+@import './styles/utils/util';
+@import './styles/utils/variables';
+@import './styles/tools/mixin';
+.mata__embed-section {
+  .embed-section {
+    #stockist-widget {
+      .stockist-search-button {
+        button {
+          font-size: 13.3333px;
+          line-height: 1em;
+        }
+      }
+      .stockist-result-name {
+        @include regular;
+        line-height: rem-calc( 22px );
+        font-weight: 700;
+      }
+
+      .stockist-result-address {
+        @include regular;
+        line-height: rem-calc( 22px );
+        font-weight: 400;
+      }
+
+      .stockist-result-details {
+        @include regular;
+        line-height: rem-calc( 22px );
+        font-weight: 400;
+        text-decoration: underline;
+      }
+
+      .stockist-powered-by-link {
+        font-size: rem-calc( 12px );
+        line-height: rem-calc( 22px );
+        font-weight: 400;
+
+        a {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Offcanvas",
+  "type": "custom.offcanvas",
+  "sections": {
+    "mata_offcanvas_mobile_menu_gFeGkB": {
+      "type": "mata-offcanvas__mobile-menu",
+      "settings": {
+        "logo": "shopify:\/\/shop_images\/TYPE_7_43241ad0-32fc-432b-bd2f-36fca56f6882.png",
+        "logo_width": 240,
+        "show_cart": false,
+        "menu": "mata-mobile-nav-1",
+        "menu_secondary": "mata-mobile-nav-2",
+        "position": "position-left",
+        "overlay_color": "#000000",
+        "overlay_opacity": 80,
+        "background_color": "#fc9317"
+      }
+    },
+    "mata_offcanvas_cart_dieAdH": {
+      "type": "mata-offcanvas__cart",
+      "blocks": {
+        "product_upsell_qxXt9b": {
+          "type": "product_upsell",
+          "settings": {
+            "title": "You may also like",
+            "products_to_watch": [
+
+            ],
+            "products_to_be_added": [
+              "artifacts"
+            ]
+          }
+        }
+      },
+      "block_order": [
+        "product_upsell_qxXt9b"
+      ],
+      "settings": {
+        "heading": "Cart",
+        "enable_free_shipping_message": false,
+        "free_shipping_message": "Spend [amount] more and get free shipping",
+        "free_shipping_amount": "75",
+        "free_shipping_complete_message": "Your order qualifies for free shipping!",
+        "position": "position-right",
+        "color_scheme": "scheme-3",
+        "overlay_color": "#000000",
+        "overlay_opacity": 20,
+        "background_color": "#fc9317"
+      }
+    }
+  },
+  "order": [
+    "mata_offcanvas_mobile_menu_gFeGkB",
+    "mata_offcanvas_cart_dieAdH"
+  ]
+}

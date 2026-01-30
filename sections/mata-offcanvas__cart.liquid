@@ -1,0 +1,242 @@
+{% render 'section__color-scheme', id: section.id, color_scheme: section.settings.color_scheme.settings %}
+{%- assign position = section.settings.position -%}
+{%- capture section_style -%}
+  style="
+    --offcanvas-background-color: {{- section.settings.background_color -}};
+    display: none;
+  "
+{%- endcapture -%}
+{% assign overlay_opacity = section.settings.overlay_opacity | divided_by: 100.0 %}
+
+{% assign product_upsell = section.blocks | where: "type", "product_upsell" | first %}
+
+<style>
+  #offCanvasCart + .js-off-canvas-overlay {
+    background: {{- section.settings.overlay_color | color_modify: 'alpha', overlay_opacity -}};
+  }
+</style>
+<div class="off-canvas off-canvas__cart {{ position }}" 
+  id="offCanvasCart" 
+  data-off-canvas
+  {{ section_style }}>
+  <div class="off-canvas__inner"
+    data-cart-view="data-cart-view">
+    <div class="off-canvas__header">
+      <div class="off-canvas__header-left">
+        <h2 class="off-canvas__heading h2">
+          {{ section.settings.heading }}
+
+            <span class="cart__count">
+              <span class="parenthesis">(</span>
+              <span data-cart-render="item_count">0</span>
+              <span class="parenthesis">)</span>
+            </span>
+        </h2>
+      </div>
+      <div class="off-canvas__header-center">
+      </div>
+      <div class="off-canvas__header-right">
+        <!-- Close button -->
+        <button class="close-button" aria-label="Close menu" type="button" data-close>
+          <span class="close-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div class="off-canvas__body offcanvas-cart">
+      {% if section.settings.enable_free_shipping_message %}
+        {% render 'cart__free-shipping-message', section: section %}
+      {% endif %}
+
+      <div class="offcanvas-cart__empty text-center" rv-if="cart.items | is_empty">
+        <p>Your cart is empty</p>
+        <div>
+          <button class="button tertiary large" aria-label="Close cart" type="button" data-close>
+            <span>Shop Now</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="offcanvas-cart__items">
+        {% render 'cart__product' %}
+      </div>
+      <div class="spacer" style="flex-grow: 1;"></div>
+      {% if product_upsell != blank %}
+        {% render 'cart__product-upsell', block: product_upsell %}
+      {% endif %}
+    </div>
+
+    <div class="offcanvas-cart__footer" rv-unless="cart.items | is_empty">
+      <div class="offcanvas-cart__summary">
+  
+        <div class="offcanvas-cart__checkout">
+          <div class="offcanvas-cart__checkout-details">
+            <span class="offcanvas-cart__checkout-details-info">
+              Subtotal {%- comment -%}({cart.item_count} items){%- endcomment -%}
+            </span>
+            <span class="offcanvas-cart__checkout-price"
+              rv-text="cart.total_price | new_money"></span>
+          </div>
+          <div class="offcanvas-cart__footer-message">
+            <div class="offcanvas-cart__footer-message-inner">
+                <div>
+                    <p>Shipping</p>
+                </div>
+                <div>Calculated at checkout</div>
+            </div>
+          </div>
+          
+          {% render 'cart__submit', section: section %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  onReady(() => {
+    rivets.formatters.new_money = function (a,b) {
+      let amount = rivets.formatters.money(a);
+      amount = amount.replace("<span class='money'>",'').replace("</span>",'');
+      return amount;
+    }
+    rivets.formatters.is_empty = function( items ) {
+      return Array.isArray( items ) && !Boolean( items.length );
+    }
+  }, true );
+</script>
+
+{% schema %}
+  {
+    "name": "Cart",
+    "limit": 1,
+    "enabled_on": {
+      "groups": ["custom.offcanvas"]
+    },
+    "settings": [
+      {
+        "type": "header",
+        "content": "Cart Settings"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Cart"
+      },
+      {
+        "type": "header",
+        "content": "Free Shipping Message"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_free_shipping_message",
+        "label": "Enable Free Shipping Message",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_message",
+        "label": "Message",
+        "default": "Spend [amount] more and get free shipping"
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_amount",
+        "label": "Amount",
+        "default": "75",
+        "info": "Cart total amount before free shipping message appears"
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_complete_message",
+        "label": "Free Shipping Complete Message",
+        "default": "Your order qualifies for free shipping!"
+      },
+      {
+        "type": "header",
+        "content": "Offcanvas Settings"
+      },
+      {
+        "type": "select",
+        "id": "position",
+        "label": "Position",
+        "options": [
+          {
+            "value": "position-left",
+            "label": "Left"
+          },
+          {
+            "value": "position-right",
+            "label": "Right"
+          }
+        ],
+        "default": "position-right"
+      },
+      {
+        "type": "header",
+        "content": "Color Settings"
+      },
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "default": "scheme_1",
+        "label": "Color Scheme"
+      },
+      {
+        "type": "color",
+        "id": "overlay_color",
+        "label": "Overlay Color",
+        "default": "#000"
+      },
+      {
+        "type": "number",
+        "id": "overlay_opacity",
+        "label": "Overlay Opacity",
+        "default": 20,
+        "info": "In percent"
+      },
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color",
+        "default": "#fff"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "product_upsell",
+        "name": "Product Upsell",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "header",
+            "content": "Product Settings"
+          },
+          {
+            "type": "product_list",
+            "id": "products_to_watch",
+            "label": "Products to watch",
+            "info": "'Products to be added' will appear on cart when 'Products to watch' products are added to cart"
+          },
+          {
+            "type": "product_list",
+            "id": "products_to_be_added",
+            "label": "Products to be added",
+            "info": "This will be the products to appear as an upsell"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Cart",
+        "blocks": [
+        ]
+      }
+    ]
+  }
+{% endschema %}

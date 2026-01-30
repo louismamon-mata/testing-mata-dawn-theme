@@ -1,0 +1,21 @@
+@import './styles/utils/util';
+@import './styles/utils/variables';
+@import './styles/tools/mixin';
+.mata__blog-grid {
+  .blog-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    column-gap: rem-calc( 16px );
+    row-gap: rem-calc( 28px );
+
+    @include breakpoint( medium up ) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @include breakpoint( large up ) {
+      row-gap: rem-calc( 32px );
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+}

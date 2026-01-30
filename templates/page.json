@@ -1,0 +1,37 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading_8Fpr6H": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ page.title }}",
+            "style": "h2",
+            "tag": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_8Fpr6H"
+      ],
+      "settings": {
+        "container_width": "",
+        "gutter_size_mobile": "gutter-small",
+        "gutter_size_desktop": "gutter-medium--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 120,
+        "bottom_spacing_mobile": 120,
+        "top_spacing_desktop": 120,
+        "bottom_spacing_desktop": 120,
+        "color_scheme": "scheme-3",
+        "background_color": "#ffffff",
+        "section_id": "",
+        "section_class": ""
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

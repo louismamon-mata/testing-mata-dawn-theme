@@ -1,0 +1,133 @@
+@import './styles/utils/util';
+@import './styles/utils/variables';
+@import './styles/tools/mixin';
+.mata-type7__home-cta-section {
+  position: relative;
+
+  .cta-container {
+    padding: 10px;
+    @include breakpoint(large up) {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      max-height: none;
+      height: 100%;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .cta-box {
+      text-align: center;
+      position: relative;
+      width: 100%;
+      @include hover {
+        @include breakpoint(large up) {
+          .cta-box__title {
+            opacity: 1;
+          }
+        }
+        .cta-box__image img {
+          filter: brightness(.5);
+        }
+      }
+      &__image {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          @include transition($global-transition);
+        }
+      }
+      &__title {
+        position: absolute;
+        max-width: 100%;
+        top: 50%;
+        z-index: 2;
+        transform: translateY(-50%);
+        font-family: "Porsche Next", Georgia, Times, Times New Roman, serif;
+        font-weight: 700;
+        font-style: normal;
+        text-transform: uppercase;
+        font-size: 45px;
+        line-height: 40px;
+        letter-spacing: 5px;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        @include transition($global-transition);
+        
+        min-width: 100%;
+        text-align: center;
+        @include breakpoint(large up) {
+          opacity: 0;
+        }
+
+      }
+    }
+    .cta-left,
+    .cta-right {
+      display:flex;
+      flex-direction: column;
+      max-height: none;
+      flex-basis: 100%;
+      max-width: 100%;
+      width: 100%;
+      @include breakpoint(large up) {
+        flex-basis: 50%;
+        max-width: 50%;
+        width: 50%;
+        flex: 1;
+      }
+      .wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: stretch;
+        height: 100%;
+        gap: 10px;
+
+      }
+    }
+    .cta-box-left {
+      &--1,
+      &--2,
+      &--4 {
+        // aspect-ratio: 1;
+        height: 100%;
+        overflow: hidden;
+        padding-top: calc(1 * 100%);
+        position: relative;
+      }
+      &--3,
+      &--5 {
+        // aspect-ratio: .71;
+        height: 100%;
+        overflow: hidden;
+        padding-top: calc(0.7142857142857143 * 100%);
+        position: relative;
+      }
+    }
+    .cta-box-right {
+      &--1,
+      &--4 {
+        height: 100%;
+        overflow: hidden;
+        padding-top: calc(0.7142857142857143 * 100%);
+
+        position: relative;
+      }
+      &--2,
+      &--3,
+      &--5 {
+        height: 100%;
+        overflow: hidden;
+        padding-top: calc(1 * 100%);
+        position: relative;
+      }
+    }
+  }
+}

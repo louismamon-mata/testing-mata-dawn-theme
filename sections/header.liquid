@@ -1,0 +1,317 @@
+{% render 'section__color-scheme', id: section.id, color_scheme: section.settings.color_scheme.settings, selector: ".header__inner:not(.is-sticky)" %}
+{% render 'section__color-scheme', id: section.id, color_scheme: section.settings.color_scheme_sticky.settings, selector: ".header__inner.is-sticky,.header__inner:hover,.header__inner:focus-visible" %}
+{% render 'header__styles', section: section %}
+
+{% assign layout_mobile = section.settings.layout_mobile %}
+{% assign layout_desktop = section.settings.layout_desktop %}
+{% assign logo = section.settings.logo %}
+{% assign logo_sticky = section.settings.logo_sticky %}
+{% assign menus = section.blocks | where: "type", "menu" %}
+{% assign appear_on = section.settings.appear_on | newline_to_br | strip_newlines | split: '<br />' %}
+
+{% if appear_on == blank or appear_on contains template %}
+  {% render 'scripts__appear-on', group_name: "header" %}
+  <div class="header__grid {{ layout_mobile }}--mobile {{ layout_desktop }}--desktop">
+    <div class="header__left-menu">
+      {% if section.settings.show_hamburger %}
+        {% render 'header__hamburger',
+          visibility: section.settings.hamburger_visibility %}
+      {% endif %}
+      {% render 'header__menu', position: "left", menus: menus %}
+    </div>
+    
+    <div class="header__logo-wrapper">
+      {% render 'header__logo', logo: logo, logo_sticky: logo_sticky %}
+    </div>
+    
+    <div class="header__right-menu">
+      {% render 'header__menu', position: "right", menus: menus %}
+  
+      {% if section.settings.show_currency_switcher %}
+        <div class="header__currency-switcher show-for-large">
+          {%- comment -%}
+            Currency Selector will be appended via javascript
+          {%- endcomment -%}
+        </div>
+      {% endif %}
+
+      {% if section.settings.show_search %}
+        {% render 'header__search', 
+          searches: section.settings.searches, 
+          searches_heading: section.settings.searches_heading,
+          stories_menu: section.settings.stories_menu %}
+      {% endif %}
+
+      {% if section.settings.show_account %}
+        {% render 'header__account-icon', section: section %}
+      {% endif %}
+  
+      {% if section.settings.show_cart %}
+        {% render 'header__cart-icon', section: section %}
+      {% endif %}
+    </div>
+  </div>
+{% else %}
+  <style>
+    #shopify-section-{{ section.id }} {
+      display: none;
+      visibility: hidden;
+    }
+  </style>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Header",
+    "class": "header__inner",
+    "enabled_on": {
+      "groups": ["header"]
+    },
+    "settings": [
+      {
+        "type": "header",
+        "content": "Layout Settings"
+      },
+      {
+        "type": "select",
+        "id": "layout_mobile",
+        "label": "Layout - Mobile",
+        "options": [
+          {
+            "value": "logo-left",
+            "label": "Logo Left"
+          },
+          {
+            "value": "logo-left-contained",
+            "label": "Logo Left (Contained Left)"
+          },
+          {
+            "value": "logo-left-contained-right",
+            "label": "Logo Left (Contained Left)"
+          },
+          {
+            "value": "logo-center",
+            "label": "Logo Center"
+          }
+        ],
+        "default": "logo-left"
+      },
+      {
+        "type": "select",
+        "id": "layout_desktop",
+        "label": "Layout - Desktop",
+        "options": [
+          {
+            "value": "logo-left-contained",
+            "label": "Logo Left (Menu Left)"
+          },
+          {
+            "value": "logo-left",
+            "label": "Logo Left (Menu Center)"
+          },
+          {
+            "value": "logo-left-contained-right",
+            "label": "Logo Left (Menu Right)"
+          },
+          {
+            "value": "logo-center",
+            "label": "Logo Center"
+          }
+        ],
+        "default": "logo-left"
+      },
+      {
+        "type": "header",
+        "content": "Menu Settings"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_sticky",
+        "label": "Logo - Sticky"
+      },
+      {
+        "type": "header",
+        "content": "Extras Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cart",
+        "label": "Show Cart Icon?",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "show_search",
+        "label": "Show Search Icon?",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "show_hamburger",
+        "label": "Show Hamburger Icon?",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "show_account",
+        "label": "Show Account Icon?",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "show_currency_switcher",
+        "label": "Show Currency Switcher",
+        "default": false
+      },
+      {
+        "type": "select",
+        "id": "hamburger_visibility",
+        "label": "Hamburger Visibility",
+        "options": [
+          {
+            "value": "hide-for-large",
+            "label": "Mobile Only"
+          },
+          {
+            "value": "show-for-large",
+            "label": "Desktop Only"
+          },
+          {
+            "value": "",
+            "label": "Show on both"
+          }
+        ],
+        "default": "hide-for-large"
+      },
+      {
+        "type": "header",
+        "content": "Height Settings"
+      },
+      {
+        "type": "number",
+        "id": "height",
+        "label": "Height",
+        "default": 60,
+        "info": "In pixels"
+      },
+      {
+        "type": "number",
+        "id": "height_sticky",
+        "label": "Height - Sticky",
+        "default": 60,
+        "info": "In pixels"
+      },
+      {
+        "type": "header",
+        "content": "Gutter Settings"
+      },
+      {
+        "type": "number",
+        "id": "gutter_mobile",
+        "label": "Gutter - Mobile",
+        "default": 25,
+        "info": "In pixels. Left and right spacing"
+      },
+      {
+        "type": "number",
+        "id": "gutter_desktop",
+        "label": "Gutter - Desktop",
+        "default": 25,
+        "info": "In pixels. Left and right spacing"
+      },
+      {
+        "type": "header",
+        "content": "Color Settings"
+      },
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "default": "scheme_1",
+        "label": "Color Scheme"
+      },
+      {
+        "type": "color_scheme",
+        "id": "color_scheme_sticky",
+        "default": "scheme_1",
+        "label": "Color Scheme - Sticky"
+      },
+      {
+        "type": "header",
+        "content": "Visibility Settings"
+      },
+      {
+        "type": "textarea",
+        "id": "appear_on",
+        "label": "Appear Only On:",
+        "info": "Separated by newline. Insert template.suffix. Example: product or product.bundles"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "menu",
+        "name": "Menu",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Menu Settings"
+          },
+          {
+            "type": "link_list",
+            "id": "menu",
+            "label": "Menu"
+          },
+          {
+            "type": "header",
+            "content": "Visibility Settings"
+          },
+          {
+            "type": "select",
+            "id": "visibility",
+            "label": "Visibility",
+            "options": [
+              {
+                "value": "",
+                "label": "Both"
+              },
+              {
+                "value": "hide-for-large",
+                "label": "Mobile Only"
+              },
+              {
+                "value": "show-for-large",
+                "label": "Desktop Only"
+              }
+            ],
+            "default": ""
+          },
+          {
+            "type": "select",
+            "id": "position",
+            "label": "Position",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ],
+            "default": "left"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Header"
+      }
+    ]
+  }
+{% endschema %}
