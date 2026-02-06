@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -61,10 +70,9 @@
         "top_spacing_desktop": 50,
         "bottom_spacing_desktop": 50,
         "color_scheme": "",
-        "background_image": "shopify:\/\/shop_images\/Badge2.0-9466_1804d64f-7778-4bba-9c23-beac590996d6.jpg",
         "background_color": "",
         "make_hero_clickable": true,
-        "hero_url": "shopify:\/\/collections\/shop-all",
+        "hero_url": "shopify://collections/shop-all",
         "section_id": "",
         "section_class": ""
       }
@@ -103,90 +111,80 @@
         "cta_k9cQQn": {
           "type": "cta",
           "settings": {
-            "image": "shopify:\/\/shop_images\/riley.jpg",
             "title": "Riley Harper",
-            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "url": "shopify://blogs/stories/the-906-love-affair",
             "cta_position": "left"
           }
         },
         "cta_qKJP67": {
           "type": "cta",
           "settings": {
-            "image": "shopify:\/\/shop_images\/conifer.jpg",
             "title": "Ornamental Conifer",
-            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "url": "shopify://blogs/stories/the-906-love-affair",
             "cta_position": "left"
           }
         },
         "cta_NcnMJD": {
           "type": "cta",
           "settings": {
-            "image": "shopify:\/\/shop_images\/MAX_COVER.jpg",
             "title": "Max Hazan",
-            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "url": "shopify://blogs/stories/the-906-love-affair",
             "cta_position": "left"
           }
         },
         "cta_NcftPY": {
           "type": "cta",
           "settings": {
-            "image": "shopify:\/\/shop_images\/CarbyBTS_001.jpg",
             "title": "Carby Tuckwell",
-            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "url": "shopify://blogs/stories/the-906-love-affair",
             "cta_position": "left"
           }
         },
         "cta_UP9H7J": {
           "type": "cta",
           "settings": {
-            "image": "shopify:\/\/shop_images\/sleeper.jpg",
             "title": "Sleepers Speed Shop",
-            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "url": "shopify://blogs/stories/the-906-love-affair",
             "cta_position": "left"
           }
         },
         "cta_J4AMtE": {
           "type": "cta",
           "settings": {
-            "image": "shopify:\/\/shop_images\/TOKYOBUILD_HEADER.jpg",
             "title": "TOKYOBUILD",
-            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "url": "shopify://blogs/stories/the-906-love-affair",
             "cta_position": "right"
           }
         },
         "cta_xAR9ma": {
           "type": "cta",
           "settings": {
-            "image": "shopify:\/\/shop_images\/KYOKO_COVER.jpg",
             "title": "Turbo Kyoko",
-            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "url": "shopify://blogs/stories/the-906-love-affair",
             "cta_position": "right"
           }
         },
         "cta_RDHg4J": {
           "type": "cta",
           "settings": {
-            "image": "shopify:\/\/shop_images\/014A4533_EDIT001.jpg",
             "title": "Hitotzuki",
-            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "url": "shopify://blogs/stories/the-906-love-affair",
             "cta_position": "right"
           }
         },
         "cta_qCeCRG": {
           "type": "cta",
           "settings": {
-            "image": "shopify:\/\/shop_images\/parker.jpg",
             "title": "TJ Parker",
-            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "url": "shopify://blogs/stories/the-906-love-affair",
             "cta_position": "right"
           }
         },
         "cta_PmV4cb": {
           "type": "cta",
           "settings": {
-            "image": "shopify:\/\/shop_images\/nakamura.jpg",
             "title": "Hiroki Nakamura",
-            "url": "shopify:\/\/blogs\/stories\/the-906-love-affair",
+            "url": "shopify://blogs/stories/the-906-love-affair",
             "cta_position": "right"
           }
         }
@@ -217,6 +215,55 @@
         "section_id": "",
         "section_class": ""
       }
+    },
+    "custom_section_ebAXkz": {
+      "type": "custom-section",
+      "blocks": {
+        "heading_AEDEQN": {
+          "type": "heading",
+          "settings": {
+            "text": "Heading",
+            "style": "h1",
+            "tag": "h2"
+          }
+        },
+        "text_qxnKt3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Voluptatum ratione libero quos ullam beatae fugiat id asperiores suscipit aperiam dolore?</p>",
+            "style": ""
+          }
+        },
+        "button_dpQp4n": {
+          "type": "button",
+          "settings": {
+            "label": "Button Label",
+            "url": "",
+            "type": "primary",
+            "size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_AEDEQN",
+        "text_qxnKt3",
+        "button_dpQp4n"
+      ],
+      "name": "Custom Section",
+      "settings": {
+        "container_width": "",
+        "gutter_size_mobile": "gutter-none",
+        "gutter_size_desktop": "gutter-none--desktop",
+        "text_alignment": "text-left",
+        "top_spacing_mobile": 25,
+        "bottom_spacing_mobile": 25,
+        "top_spacing_desktop": 50,
+        "bottom_spacing_desktop": 50,
+        "color_scheme": "scheme-5",
+        "background_color": "",
+        "section_id": "",
+        "section_class": ""
+      }
     }
   },
   "order": [
@@ -224,6 +271,7 @@
     "style_guide_hDVbrT",
     "mata_hero_section_EPQN4X",
     "mata_scrolling_texts_PAR8ci",
-    "mata_type7_home_cta_section_h8j43Y"
+    "mata_type7_home_cta_section_h8j43Y",
+    "custom_section_ebAXkz"
   ]
 }
